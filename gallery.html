@@ -134,12 +134,11 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-items: start;
       gap: 1rem;
     }
 
     .gallery-item {
-      align-self: start;
+      aspect-ratio: 4 / 3;
       overflow: hidden;
       background: var(--bg2);
       border: 1px solid var(--border);
@@ -149,8 +148,20 @@
     .gallery-item img {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
+
+    .gallery-item.is-top img { object-position: center 20%; }
+
+    .gallery-item.is-contain img {
+      object-fit: contain;
+      padding: 0.4rem;
+    }
+
+    .gallery-item.is-dark { background: #000000; }
+    .gallery-item.is-light { background: #ffffff; }
 
     .back-link {
       display: inline-block;
@@ -216,7 +227,7 @@
       <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="index.html#projects">Projects</a>
-        <a href="index.html#about">About</a>
+        <a href="index.html#my-direction">My Direction</a>
         <a href="index.html#contact">Contact</a>
       </div>
     </nav>
@@ -227,26 +238,24 @@
     <h1>Behind the Builds</h1>
     <p class="intro">Experiments, prototypes, project photos, and circuit designs from my hardware work.</p>
     <div class="gallery-grid">
-      <figure class="gallery-item"><img src="images/rawimage01.jpeg" alt="Real project workbench photo" /></figure>
-      <figure class="gallery-item"><img src="images/clientproject02.jpg" alt="Hardware project photo" /></figure>
-      <figure class="gallery-item"><img src="images/circuits01.jpeg" alt="Circuit diagram" /></figure>
-      <figure class="gallery-item"><img src="images/minibot.jpg" alt="Mini Bot project" /></figure>
-      <figure class="gallery-item"><img src="images/rawimage02.jpeg" alt="Additional project photo: rawimage02" /></figure>
-      <figure class="gallery-item"><img src="images/rawimage03.jpeg" alt="Additional project photo: rawimage03" /></figure>
-      <figure class="gallery-item"><img src="images/rawimage04.jpeg" alt="Additional project photo: rawimage04" /></figure>
-      <figure class="gallery-item"><img src="images/rawimage05.jpeg" alt="Additional project photo: rawimage05" /></figure>
-      <figure class="gallery-item"><img src="images/rawimage06.jpeg" alt="Additional project photo: rawimage06" /></figure>
-      <figure class="gallery-item"><img src="images/rawimage07.jpeg" alt="Additional project photo: rawimage07" /></figure>
-      <figure class="gallery-item"><img src="images/rawimage08.jpeg" alt="Additional project photo: rawimage08" /></figure>
-      <figure class="gallery-item"><img src="images/circuits02.jpeg" alt="Circuit diagram: circuits02" /></figure>
-      <figure class="gallery-item"><img src="images/circuits03.jpeg" alt="Circuit diagram: circuits03" /></figure>
-      <figure class="gallery-item"><img src="images/circuits04.jpeg" alt="Circuit diagram: circuits04" /></figure>
-      <figure class="gallery-item"><img src="images/circuits05.jpeg" alt="Circuit diagram: circuits05" /></figure>
-      <figure class="gallery-item"><img src="images/clientproject01.jpg" alt="Client project photo: clientproject01" /></figure>
-      <figure class="gallery-item"><img src="images/clientproject03.jpg" alt="Client project photo: clientproject03" /></figure>
-      <figure class="gallery-item"><img src="images/gamingpcb.png" alt="Gaming PCB project" /></figure>
-      <figure class="gallery-item"><img src="images/alarmpcb.png" alt="Alarm PCB project" /></figure>
-      <figure class="gallery-item"><img src="images/pcb01.jpeg" alt="PCB project: pcb01" /></figure>
+      <figure class="gallery-item is-contain is-dark"><img src="images/circuits01.jpeg" alt="Multi-layer EasyEDA PCB layout for portable gaming console" loading="lazy" /></figure>
+      <figure class="gallery-item is-contain is-light"><img src="images/gamingpcbbanner.png" alt="EasyEDA PCB schematic and routing layout" loading="lazy" /></figure>
+      <figure class="gallery-item is-contain"><img src="images/pcb01.jpeg" alt="Custom milled copper PCB for ESP32 LED controller" loading="lazy" /></figure>
+      <figure class="gallery-item is-contain is-light"><img src="images/alarmpcb.png" alt="Alarm PCB project" loading="lazy" /></figure>
+      <figure class="gallery-item"><img src="images/clientproject02.jpg" alt="Five completed ESP32 and sensor hardware prototypes" loading="lazy" /></figure>
+      <figure class="gallery-item"><img src="images/clientproject03.jpg" alt="Powered-on ESP32, relay, and gas sensor hardware build" loading="lazy" /></figure>
+      <figure class="gallery-item"><img src="images/minibot.jpg" alt="Mini Bot project" loading="lazy" /></figure>
+      <figure class="gallery-item"><img src="images/rawimage06.jpeg" alt="Four assembled ESP32 pump and relay controller boards" loading="lazy" /></figure>
+      <figure class="gallery-item"><img src="images/rawimage08.jpeg" alt="Dual-joystick controller and ESP32 field hardware builds" loading="lazy" /></figure>
+      <figure class="gallery-item"><img src="images/clientproject01.jpg" alt="ESP32, relay, MQ sensor, and 18650 battery hardware build" loading="lazy" /></figure>
+      <figure class="gallery-item is-top"><img src="images/rawimage05.jpeg" alt="Hands-on hardware assembly and multimeter testing" loading="lazy" /></figure>
+      <figure class="gallery-item"><img src="images/rawimage07.jpeg" alt="Mini Bot OLED display test" loading="lazy" /></figure>
+      <figure class="gallery-item"><img src="images/rawimage01.jpeg" alt="Real project workbench photo" loading="lazy" /></figure>
+      <figure class="gallery-item"><img src="images/rawimage02.jpeg" alt="Group hardware testing bench" loading="lazy" /></figure>
+      <figure class="gallery-item"><img src="images/rawimage03.jpeg" alt="Hardware prototyping desk setup" loading="lazy" /></figure>
+      <figure class="gallery-item is-contain"><img src="images/circuits02.jpeg" alt="Handwritten ESP32 and SIM800L motor pump control diagram" loading="lazy" /></figure>
+      <figure class="gallery-item is-contain"><img src="images/circuits03.jpeg" alt="Handwritten automatic plant watering system circuit diagram" loading="lazy" /></figure>
+      <figure class="gallery-item is-contain"><img src="images/circuits05.jpeg" alt="Handwritten ECG heart-rate monitoring system circuit diagram" loading="lazy" /></figure>
     </div>
     <a class="back-link" href="index.html">Back to homepage</a>
   </main>
