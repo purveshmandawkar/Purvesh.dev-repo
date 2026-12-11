@@ -978,6 +978,223 @@
 
     .lab-more-button { min-height: 44px; }
 
+    /* ── DIGITAL TWIN CHATBOT ── */
+    .twin-widget {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.75rem;
+    }
+
+    .twin-panel {
+      width: min(360px, calc(100vw - 2rem));
+      height: min(460px, calc(100vh - 6.5rem));
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .twin-panel[hidden] { display: none; }
+
+    .twin-header {
+      padding: 0.9rem 1.05rem;
+      background: #0f172a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .twin-title {
+      font-family: Manrope, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .twin-subtitle {
+      font-family: Inter, sans-serif;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-top: 0.15rem;
+    }
+
+    .twin-close {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      width: 30px;
+      height: 30px;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .twin-close:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .twin-messages {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      background: var(--bg2);
+    }
+
+    .twin-msg {
+      max-width: 86%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.75rem;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .twin-msg.is-bot {
+      align-self: flex-start;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 0.2rem;
+    }
+
+    .twin-msg.is-user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #ffffff;
+      border-bottom-right-radius: 0.2rem;
+    }
+
+    .twin-msg.is-error {
+      align-self: flex-start;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .twin-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.15rem;
+    }
+
+    .twin-prompt-btn {
+      font-family: Inter, sans-serif;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: #eff6ff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.65rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .twin-prompt-btn:hover {
+      border-color: var(--accent);
+      background: #dbeafe;
+    }
+
+    .twin-form {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+
+    .twin-input {
+      flex: 1;
+      min-width: 0;
+      font-family: Inter, sans-serif;
+      font-size: 0.85rem;
+      color: var(--text);
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 999px;
+      padding: 0.55rem 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .twin-input:focus { border-color: var(--accent); }
+
+    .twin-send {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    .twin-send:hover:not(:disabled) { background: var(--accent2); }
+    .twin-send:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .twin-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.15rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: Inter, sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .twin-toggle:hover {
+      background: var(--accent2);
+      transform: translateY(-1px);
+    }
+
+    .twin-toggle:focus-visible,
+    .twin-close:focus-visible,
+    .twin-send:focus-visible,
+    .twin-prompt-btn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 480px) {
+      .twin-widget { right: 1rem; bottom: 1rem; }
+      .twin-panel { width: calc(100vw - 2rem); height: min(430px, calc(100vh - 6rem)); }
+    }
+
     @media (max-width: 768px) {
       nav { gap: 0.8rem; }
       .nav-links {
@@ -1489,6 +1706,144 @@
         observer.disconnect();
         if (rafId !== null) window.cancelAnimationFrame(rafId);
       }, { once: true });
+    })();
+  </script>
+
+  <!-- ── DIGITAL TWIN CHAT WIDGET ── -->
+  <div class="twin-widget" id="twin-widget">
+    <div class="twin-panel" id="twin-panel" role="dialog" aria-label="Purvesh Digital Twin Chat" hidden>
+      <div class="twin-header">
+        <div>
+          <div class="twin-title">Purvesh's Digital Twin</div>
+          <div class="twin-subtitle">Ask about my projects, skills &amp; direction</div>
+        </div>
+        <button type="button" class="twin-close" id="twin-close" aria-label="Close chat">&times;</button>
+      </div>
+      <div class="twin-messages" id="twin-messages" aria-live="polite">
+        <div class="twin-msg is-bot">Hi! I'm Purvesh's digital twin. Ask me anything about my AI &amp; software projects, PCB/hardware builds, skills, or internship availability.</div>
+        <div class="twin-prompts" id="twin-prompts">
+          <button type="button" class="twin-prompt-btn" data-prompt="What projects have you built?">Projects built?</button>
+          <button type="button" class="twin-prompt-btn" data-prompt="Tell me about FocusLock and Spendly.">FocusLock &amp; Spendly</button>
+          <button type="button" class="twin-prompt-btn" data-prompt="What are your technical skills?">Technical skills</button>
+        </div>
+      </div>
+      <form class="twin-form" id="twin-form">
+        <input class="twin-input" id="twin-input" type="text" placeholder="Ask me anything..." autocomplete="off" maxlength="600" required />
+        <button class="twin-send" id="twin-send" type="submit" aria-label="Send message">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </form>
+    </div>
+    <button type="button" class="twin-toggle" id="twin-toggle" aria-expanded="false" aria-controls="twin-panel">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+      <span>Ask Digital Twin</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('twin-toggle');
+      var closeBtn = document.getElementById('twin-close');
+      var panel = document.getElementById('twin-panel');
+      var messagesEl = document.getElementById('twin-messages');
+      var promptsEl = document.getElementById('twin-prompts');
+      var form = document.getElementById('twin-form');
+      var input = document.getElementById('twin-input');
+      var sendBtn = document.getElementById('twin-send');
+      if (!toggleBtn || !panel || !messagesEl || !form || !input || !sendBtn) return;
+
+      var history = [];
+      var isSending = false;
+
+      function getPageContext() {
+        var main = document.querySelector('main');
+        var raw = main ? main.innerText : document.body.innerText;
+        return raw.replace(/\n{3,}/g, '\n\n').trim();
+      }
+
+      function setOpen(open) {
+        panel.hidden = !open;
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        if (open) {
+          input.focus();
+        }
+      }
+
+      function appendMessage(text, kind) {
+        var el = document.createElement('div');
+        el.className = 'twin-msg ' + kind;
+        el.textContent = text;
+        messagesEl.appendChild(el);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        return el;
+      }
+
+      async function sendMessage(text) {
+        var clean = text.trim();
+        if (!clean || isSending) return;
+
+        if (promptsEl) {
+          promptsEl.remove();
+          promptsEl = null;
+        }
+
+        appendMessage(clean, 'is-user');
+        history.push({ role: 'user', content: clean });
+        input.value = '';
+        isSending = true;
+        sendBtn.disabled = true;
+
+        var typingEl = appendMessage('Thinking...', 'is-bot');
+
+        try {
+          var res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              messages: history,
+              pageContext: getPageContext()
+            })
+          });
+          var data = await res.json();
+          if (!res.ok || !data.reply) {
+            throw new Error((data && data.error) || 'Failed to get response.');
+          }
+          typingEl.textContent = data.reply;
+          history.push({ role: 'assistant', content: data.reply });
+        } catch (err) {
+          typingEl.className = 'twin-msg is-error';
+          typingEl.textContent = err && err.message ? err.message : 'Unable to reach Digital Twin.';
+        } finally {
+          isSending = false;
+          sendBtn.disabled = false;
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+          input.focus();
+        }
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        setOpen(panel.hidden);
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          setOpen(false);
+          toggleBtn.focus();
+        });
+      }
+
+      if (promptsEl) {
+        promptsEl.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-prompt]');
+          if (!btn) return;
+          sendMessage(btn.getAttribute('data-prompt') || '');
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        sendMessage(input.value);
+      });
     })();
   </script>
 
