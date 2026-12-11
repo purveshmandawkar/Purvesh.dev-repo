@@ -1,9 +1,11 @@
 """Static file server + OpenRouter proxy for Purvesh Mandawkar's portfolio Digital Twin."""
 
+from collections import defaultdict
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import time
 import urllib.error
 import urllib.request
 
@@ -11,6 +13,29 @@ ROOT_DIR = Path(__file__).resolve().parent
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL_NAME = "meta/muse-ember-1.1:free"
 PORT = int(os.environ.get("PORT", "8080"))
+MAX_BODY_BYTES = 64 * 1024
+RATE_LIMIT_MAX = 20
+RATE_LIMIT_WINDOW = 60.0
+ALLOWED_ORIGINS = {
+    "https://purvesh.dev",
+    "https://www.purvesh.dev",
+    "http://localhost:8080",
+    "http://127.0.0.1:8080",
+}
+
+_REQUEST_LOG: dict[str, list[float]] = defaultdict(list)
+
+
+def is_rate_limited(client_ip: str) -> bool:
+    """Allow at most RATE_LIMIT_MAX requests per IP within RATE_LIMIT_WINDOW seconds."""
+    now = time.monotonic()
+    recent = [ts for ts in _REQUEST_LOG[client_ip] if now - ts < RATE_LIMIT_WINDOW]
+    if len(recent) >= RATE_LIMIT_MAX:
+        _REQUEST_LOG[client_ip] = recent
+        return True
+    recent.append(now)
+    _REQUEST_LOG[client_ip] = recent
+    return False
 
 
 def load_openrouter_key() -> str:
@@ -42,27 +67,54 @@ class PortfolioHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         # Never expose .env files over HTTP.
         clean_path = self.path.split("?", 1)[0].lower()
-        if clean_path.endswith(".env") or "/.env" in clean_path:
+        if ".env" in clean_path.split("/")[-1]:
             self.send_error(403, "Forbidden")
             return
         super().do_GET()
 
+    def do_OPTIONS(self):
+        if self.path.split("?", 1)[0] == "/api/chat":
+            self.send_response(204)
+            self._add_cors_headers()
+            self.end_headers()
+            return
+        self.send_error(404, "Not Found")
+
     def do_POST(self):
         if self.path.split("?", 1)[0] != "/api/chat":
-            self.send_error(404, "Not Found")
+            self._send_json(404, {"error": "Not Found"})
+            return
+
+        client_ip = self.client_address[0] if self.client_address else "unknown"
+        if is_rate_limited(client_ip):
+            self._send_json(429, {"error": "Too many requests. Please wait a moment and try again."})
             return
 
         api_key = load_openrouter_key()
         if not api_key:
-            self._send_json(500, {"error": "OpenRouter API key not configured in .env."})
+            self._send_json(500, {"error": "OpenRouter API key not configured on the server."})
             return
 
         try:
             content_length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            self._send_json(400, {"error": "Invalid Content-Length header."})
+            return
+
+        if content_length <= 0 or content_length > MAX_BODY_BYTES:
+            status = 413 if content_length > MAX_BODY_BYTES else 400
+            self._send_json(status, {"error": "Request body size is invalid or too large."})
+            return
+
+        try:
             body = self.rfile.read(content_length)
             payload = json.loads(body.decode("utf-8"))
         except (ValueError, UnicodeDecodeError):
             self._send_json(400, {"error": "Invalid JSON request body."})
+            return
+
+        if not isinstance(payload, dict):
+            self._send_json(400, {"error": "JSON object expected."})
             return
 
         user_messages = payload.get("messages")
@@ -139,9 +191,9 @@ class PortfolioHandler(SimpleHTTPRequestHandler):
             err_body = err.read().decode("utf-8", errors="replace")
             try:
                 err_json = json.loads(err_body)
-                err_msg = err_json.get("error", {}).get("message") or err_body
+                err_msg = err_json.get("error", {}).get("message") or f"OpenRouter HTTP {err.status}"
             except ValueError:
-                err_msg = err_body or f"OpenRouter HTTP {err.status}"
+                err_msg = f"OpenRouter HTTP {err.status}"
             self._send_json(502, {"error": f"OpenRouter error: {err_msg}"})
             return
         except urllib.error.URLError as err:
@@ -154,9 +206,18 @@ class PortfolioHandler(SimpleHTTPRequestHandler):
 
         self._send_json(200, {"reply": reply})
 
+    def _add_cors_headers(self):
+        origin = self.headers.get("Origin", "")
+        if origin in ALLOWED_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
+        self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+
     def _send_json(self, status: int, body: dict):
         raw = json.dumps(body).encode("utf-8")
         self.send_response(status)
+        self._add_cors_headers()
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(raw)))
         self.end_headers()

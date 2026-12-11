@@ -13,6 +13,7 @@
   <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://purvesh.dev/" />
   <meta name="theme-color" content="#ffffff" />
+  <meta name="twin-api-url" content="" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1755,6 +1756,15 @@
       var history = [];
       var isSending = false;
 
+      function getApiUrl() {
+        var meta = document.querySelector('meta[name="twin-api-url"]');
+        var configured = meta ? (meta.getAttribute('content') || '').trim() : '';
+        if (configured) return configured;
+        var host = window.location.hostname;
+        if (host === 'localhost' || host === '127.0.0.1') return '/api/chat';
+        return '';
+      }
+
       function getPageContext() {
         var main = document.querySelector('main');
         var raw = main ? main.innerText : document.body.innerText;
@@ -1796,7 +1806,11 @@
         var typingEl = appendMessage('Thinking...', 'is-bot');
 
         try {
-          var res = await fetch('/api/chat', {
+          var apiUrl = getApiUrl();
+          if (!apiUrl) {
+            throw new Error('Digital Twin backend is not configured for live static hosting yet. Please contact Purvesh via Email, GitHub, or LinkedIn.');
+          }
+          var res = await fetch(apiUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -1804,13 +1818,23 @@
               pageContext: getPageContext()
             })
           });
-          var data = await res.json();
-          if (!res.ok || !data.reply) {
-            throw new Error((data && data.error) || 'Failed to get response.');
+          var rawText = await res.text();
+          var data = null;
+          try {
+            data = rawText ? JSON.parse(rawText) : null;
+          } catch (_) {
+            data = null;
+          }
+          if (!res.ok || !data || !data.reply) {
+            if (res.status === 405 || res.status === 404 || (!data && rawText.trim().charAt(0) === '<')) {
+              throw new Error('Digital Twin backend is unavailable on this host. Please contact Purvesh via Email, GitHub, or LinkedIn.');
+            }
+            throw new Error((data && data.error) || 'Failed to get response (' + res.status + ').');
           }
           typingEl.textContent = data.reply;
           history.push({ role: 'assistant', content: data.reply });
         } catch (err) {
+          history.pop();
           typingEl.className = 'twin-msg is-error';
           typingEl.textContent = err && err.message ? err.message : 'Unable to reach Digital Twin.';
         } finally {
