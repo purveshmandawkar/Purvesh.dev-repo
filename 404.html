@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found — Purvesh Mandawkar</title>
+  <meta name="description" content="The page you are looking for does not exist on purvesh.dev." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #ffffff;
+      --bg2: #f8fafc;
+      --border: #e2e8f0;
+      --border2: #cbd5e1;
+      --accent: #2563eb;
+      --accent2: #1d4ed8;
+      --text: #0f172a;
+      --muted2: #475569;
+    }
+
+    body {
+      font-family: Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    nav {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 1.05rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .nav-logo {
+      font-family: Manrope, sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo span { color: var(--muted2); font-weight: 500; }
+
+    .nav-links { display: flex; gap: 1.75rem; }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--muted2);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-logo:focus-visible,
+    .nav-links a:focus-visible,
+    .btn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    main {
+      flex: 1;
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 6rem 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .code {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.9rem;
+    }
+
+    .sub {
+      color: var(--muted2);
+      font-size: 1.05rem;
+      max-width: 32rem;
+      margin-bottom: 2rem;
+    }
+
+    .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    .btn {
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 0.7rem 1.2rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: var(--accent2); border-color: var(--accent2); }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border2);
+      color: var(--muted2);
+    }
+
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 3rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    footer span:first-child { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      nav { padding: 0.8rem 1rem; }
+      .nav-links { gap: 0.9rem; overflow-x: auto; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { font-size: 0.72rem; white-space: nowrap; }
+      main { padding: 4rem 1.25rem; }
+      footer { justify-content: center; text-align: center; padding: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="nav-logo" href="index.html#hero">Purvesh <span>Mandawkar</span></a>
+      <div class="nav-links">
+        <a href="index.html#hero">Home</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#my-direction">My Direction</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <p class="code">Error 404</p>
+    <h1>This page wandered off the bench.</h1>
+    <p class="sub">The page you are looking for does not exist or has moved. Head back home, or jump straight to the projects.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="index.html">Back to homepage</a>
+      <a class="btn btn-ghost" href="index.html#projects">View projects</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Purvesh Mandawkar</span>
+    <span>ENTC, Sinhgad College of Engineering, Pune</span>
+  </footer>
+</body>
+</html>

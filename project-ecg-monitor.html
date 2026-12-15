@@ -5,20 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IoT ECG & Heart Rate Monitor — Purvesh Mandawkar</title>
   <meta name="description" content="Portable ECG with AD8232 front-end and IoT streaming — Purvesh Mandawkar." />
+  <link rel="canonical" href="https://purvesh.dev/project-ecg-monitor.html" />
+  <meta property="og:title" content="IoT ECG & Heart Rate Monitor — Purvesh Mandawkar" />
+  <meta property="og:description" content="Portable ECG with AD8232 front-end and IoT streaming — Purvesh Mandawkar." />
+  <meta property="og:image" content="https://purvesh.dev/images/circuits05.jpeg" />
+  <meta property="og:url" content="https://purvesh.dev/project-ecg-monitor.html" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="project-page.css" />
 </head>
-<body>
+<body class="technical-article">
   <header>
     <nav>
-      <a class="nav-logo" href="index.html#hero">PM<span>.dev</span></a>
+      <a class="nav-logo" href="index.html#hero">Purvesh <span>Mandawkar</span></a>
       <div class="nav-links">
         <a href="index.html#hero">Home</a>
-        <a href="index.html#freelance">Freelance</a>
         <a href="index.html#projects">Projects</a>
+        <a href="index.html#my-direction">My Direction</a>
         <a href="index.html#contact">Contact</a>
       </div>
     </nav>
@@ -46,13 +53,12 @@
       <div class="divider"></div>
 
       <h2>Problem</h2>
-      <p>[TODO: describe the specific monitoring need and intended user or use context for this ECG prototype.]</p>
+      <p>Bulky clinical ECG machines are not practical for everyday, low-cost heart-rate monitoring outside a hospital setting. This prototype explores portable, remote monitoring instead.</p>
 
       <div class="divider"></div>
 
       <h2>Design</h2>
-      <p>The existing article documents a signal-to-cloud pipeline but does not include a schematic or PCB image.</p>
-      <p>[TODO: add the verified schematic or PCB image and explain the analog, processing, and display connections.]</p>
+      <p>Three Ag/AgCl electrodes feed an AD8232 analog front-end; the IoT development board samples the conditioned signal, detects R-peaks, and drives a local OLED display plus a Blynk mobile dashboard. No schematic image is included yet.</p>
 
       <div class="divider"></div>
 
@@ -187,7 +193,7 @@ void loop() {
       <div class="divider"></div>
 
       <h2>Result</h2>
-      <p>[TODO: add verified prototype status, functional test results, and any limitations. Do not present this prototype as a medical diagnostic device.]</p>
+      <p>Prototype status and functional test results are not documented here yet. This is a monitoring prototype, not a medical diagnostic device.</p>
     </div>
   </main>
 

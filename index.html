@@ -7,18 +7,41 @@
   <meta name="description" content="Purvesh Mandawkar — Third-Year ENTC student exploring AI-powered product building, application development, embedded systems, and electronics." />
   <meta property="og:title" content="Purvesh Mandawkar — AI &amp; Hardware Product Builder, ENTC Pune" />
   <meta property="og:description" content="Purvesh Mandawkar — Third-Year ENTC student exploring AI-powered product building, application development, embedded systems, and electronics." />
-  <meta property="og:image" content="https://purvesh.dev/images/profile.png" />
+  <meta property="og:image" content="https://purvesh.dev/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Purvesh Mandawkar — AI and Hardware Product Builder" />
   <meta property="og:url" content="https://purvesh.dev/" />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://purvesh.dev/images/og-cover.jpg" />
   <link rel="canonical" href="https://purvesh.dev/" />
   <meta name="theme-color" content="#ffffff" />
   <meta name="twin-api-url" content="https://purveshdev-repo.vercel.app/api/chat" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Purvesh Mandawkar",
+    "url": "https://purvesh.dev/",
+    "image": "https://purvesh.dev/images/og-cover.jpg",
+    "description": "Third-Year ENTC student exploring AI-powered product building, application development, embedded systems, and electronics.",
+    "sameAs": [
+      "https://github.com/purveshmandawkar",
+      "https://www.linkedin.com/in/purvesh-mandawkar-790a9a1aa/"
+    ],
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Sinhgad College of Engineering, Pune"
+    },
+    "knowsAbout": ["Embedded Systems", "PCB Design", "IoT", "Android Development", "React", "Supabase"]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -745,49 +768,6 @@
       line-height: 1.7;
     }
 
-    .contact-list {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .contact-row {
-      display: grid;
-      grid-template-columns: 88px minmax(0, 1fr);
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem 0;
-    }
-
-    .contact-row + .contact-row { border-top: 1px solid var(--border); }
-
-    .contact-label {
-      font-family: Inter, sans-serif;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-    }
-
-    .contact-link {
-      font-family: Inter, sans-serif;
-      font-size: 0.9rem;
-      color: var(--text);
-      text-decoration: none;
-      overflow-wrap: anywhere;
-      transition: color 0.2s, text-decoration-color 0.2s;
-    }
-
-    .contact-link:hover { color: var(--accent); }
-
-    .contact-link:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 4px;
-      border-radius: 2px;
-    }
-
     .contact-note {
       margin: 0;
       padding-left: 1rem;
@@ -822,12 +802,6 @@
     }
 
     footer span { color: var(--accent); }
-
-    /* ── DIVIDER ── */
-    .divider {
-      height: 1px;
-      background: var(--border);
-    }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
@@ -1033,8 +1007,8 @@
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #e2e8f0;
-      width: 30px;
-      height: 30px;
+      width: 44px;
+      height: 44px;
       border-radius: 0.5rem;
       cursor: pointer;
       display: inline-flex;
@@ -1145,8 +1119,8 @@
 
     .twin-send {
       flex-shrink: 0;
-      width: 36px;
-      height: 36px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: none;
       background: var(--accent);
@@ -1237,7 +1211,6 @@
       .stat-item { padding: 1.5rem 1rem; }
       .stat-num { font-size: 2rem; }
       .stat-lbl { font-size: 0.62rem; }
-      .contact-row { grid-template-columns: 68px minmax(0, 1fr); gap: 0.65rem; }
     }
 
     @media (max-width: 560px) {
@@ -1316,7 +1289,7 @@
           </div>
         </div>
         <div class="hero-photo">
-          <img src="images/profile.png" alt="Purvesh Mandawkar" />
+          <img src="images/avatar.svg" width="768" height="768" alt="Purvesh Mandawkar avatar" />
         </div>
       </div>
     </section>
@@ -1355,7 +1328,7 @@
 
         <h3 class="projects-subheading">Hardware Projects</h3>
         <div class="projects-list">
-          <a class="pcb-project" href="project-gaming-console.html" aria-label="Gaming Console PCB project article">
+          <a class="pcb-project" href="project-gaming-console.html" aria-label="Gaming Console PCB">
             <img class="pcb-project-image" src="images/gamingpcbbanner.png" alt="Gaming Console PCB" />
             <div>
               <p class="pcb-project-subtitle">PCB Design · EasyEDA</p>
@@ -1366,7 +1339,7 @@
               </ul>
             </div>
           </a>
-          <a class="pcb-project" href="project-alarm-pcb.html" aria-label="Alarm Project PCB project article">
+          <a class="pcb-project" href="project-alarm-pcb.html" aria-label="Alarm Project PCB">
             <img class="pcb-project-image" src="images/alarmpcb.png" alt="Alarm Project PCB" />
             <div>
               <p class="pcb-project-subtitle">PCB Design · EasyEDA</p>
@@ -1377,7 +1350,7 @@
               </ul>
             </div>
           </a>
-          <a class="pcb-project" href="project-esp32-leds.html" aria-label="ESP32 + 3 LEDs PCB project article">
+          <a class="pcb-project" href="project-esp32-leds.html" aria-label="ESP32 + 3 LEDs PCB">
             <img class="pcb-project-image" src="images/pcb01.jpeg" alt="ESP32 + 3 LEDs PCB" />
             <div>
               <p class="pcb-project-subtitle">PCB Design · EasyEDA · ESP32</p>
@@ -1388,7 +1361,7 @@
               </ul>
             </div>
           </a>
-          <a class="pcb-project" href="project-freelance.html" aria-label="Freelance Electronics Projects article">
+          <a class="pcb-project" href="project-freelance.html" aria-label="Freelance Electronics Projects">
             <img class="pcb-project-image is-collage" src="images/allprojects.jpg" alt="Multiple electronics and embedded systems projects" />
             <div>
               <p class="pcb-project-subtitle">Freelance · Student Builds</p>
@@ -1519,7 +1492,7 @@
             <span class="stat-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </span>
-            <div class="stat-num" data-count-target="50" data-count-suffix="">50</div>
+            <div class="stat-num" data-count-target="50" data-count-suffix="+">50+</div>
             <div class="stat-lbl">CLIENTS</div>
           </div>
           <div class="stat-item">
@@ -1729,7 +1702,7 @@
         </div>
       </div>
       <form class="twin-form" id="twin-form">
-        <input class="twin-input" id="twin-input" type="text" placeholder="Ask me anything..." autocomplete="off" maxlength="600" required />
+        <input class="twin-input" id="twin-input" type="text" placeholder="Ask me anything..." aria-label="Ask Purvesh's Digital Twin" autocomplete="off" maxlength="600" required />
         <button class="twin-send" id="twin-send" type="submit" aria-label="Send message">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
         </button>
@@ -1847,6 +1820,28 @@
 
       toggleBtn.addEventListener('click', function () {
         setOpen(panel.hidden);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (panel.hidden) return;
+        if (e.key === 'Escape') {
+          setOpen(false);
+          toggleBtn.focus();
+          return;
+        }
+        if (e.key === 'Tab') {
+          var focusables = panel.querySelectorAll('button:not([disabled]), input');
+          if (!focusables.length) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       });
 
       if (closeBtn) {

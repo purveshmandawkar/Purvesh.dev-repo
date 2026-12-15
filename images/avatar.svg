@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768" role="img" aria-label="PM avatar">
+  <rect width="768" height="768" fill="#2563eb"/>
+  <circle cx="384" cy="384" r="330" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="6"/>
+  <text x="384" y="396" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="300" font-weight="700" letter-spacing="6" fill="#ffffff">PM</text>
+</svg>

@@ -2,3 +2,4 @@
 *.env
 images/.env
 __pycache__/
+.vscode/
