@@ -185,6 +185,40 @@
 
     .files-list { display: flex; flex-direction: column; gap: 1.25rem; }
 
+    /* Two columns: MCA (.c) left, VLSI (.txt/TB) right */
+    .files-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .column-title {
+      font-family: Manrope, sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .column-sub {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 900px) {
+      .files-columns { grid-template-columns: 1fr; }
+    }
+
     .no-results {
       display: none;
       padding: 1.25rem;
@@ -409,25 +443,28 @@
       <input class="search-input" id="file-search" type="search" placeholder="Search a file name&hellip;" aria-label="Search files by name" autocomplete="off" />
     </div>
 
-    <div class="files-list" id="files-list">
-    <section class="file-card" id="file-anticlk-stepper-motor-c" data-filename="anticlk stepper motor.c" aria-labelledby="title-anticlk-stepper-motor-c">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-anticlk-stepper-motor-c">anticlk stepper motor.c</h2>
-          <span class="file-info">8051 C &middot; 23 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-anticlk-stepper-motor-c" aria-expanded="false" aria-controls="panel-anticlk-stepper-motor-c" aria-label="Show anticlk stepper motor.c code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-anticlk-stepper-motor-c" aria-label="Copy anticlk stepper motor.c code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-anticlk-stepper-motor-c" hidden><code id="code-anticlk-stepper-motor-c">#include &lt;reg51.h&gt;
+    <div class="files-columns" id="files-columns">
+      <section class="files-column" id="col-c" aria-label="MCA .c files">
+        <h2 class="column-title">MCA Files <span class="column-sub">.c &middot; 7 files</span></h2>
+        <div class="files-list">
+        <section class="file-card" id="file-anticlk-stepper-motor-c" data-filename="anticlk stepper motor.c" aria-labelledby="title-anticlk-stepper-motor-c">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-anticlk-stepper-motor-c">anticlk stepper motor.c</h2>
+              <span class="file-info">8051 C &middot; 23 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-anticlk-stepper-motor-c" aria-expanded="false" aria-controls="panel-anticlk-stepper-motor-c" aria-label="Show anticlk stepper motor.c code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-anticlk-stepper-motor-c" aria-label="Copy anticlk stepper motor.c code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-anticlk-stepper-motor-c" hidden><code id="code-anticlk-stepper-motor-c">#include &lt;reg51.h&gt;
 
 void delay()
 {
@@ -450,26 +487,26 @@ void main()
         }
     }
 }</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-bcdcounter-c" data-filename="bcdcounter.c" aria-labelledby="title-bcdcounter-c">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-bcdcounter-c">BCDcounter.c</h2>
-          <span class="file-info">8051 C &middot; 26 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-bcdcounter-c" aria-expanded="false" aria-controls="panel-bcdcounter-c" aria-label="Show BCDcounter.c code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-bcdcounter-c" aria-label="Copy BCDcounter.c code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-bcdcounter-c" hidden><code id="code-bcdcounter-c">#include &lt;reg51.h&gt;
+        <section class="file-card" id="file-bcdcounter-c" data-filename="bcdcounter.c" aria-labelledby="title-bcdcounter-c">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-bcdcounter-c">BCDcounter.c</h2>
+              <span class="file-info">8051 C &middot; 26 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-bcdcounter-c" aria-expanded="false" aria-controls="panel-bcdcounter-c" aria-label="Show BCDcounter.c code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-bcdcounter-c" aria-label="Copy BCDcounter.c code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-bcdcounter-c" hidden><code id="code-bcdcounter-c">#include &lt;reg51.h&gt;
 
 void delay()
 {
@@ -495,26 +532,232 @@ void main()
             count = 0;
     }
 }</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-binary-to-gray-txt" data-filename="binary_to_gray.txt" aria-labelledby="title-binary-to-gray-txt">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-binary-to-gray-txt">binary_to_gray.txt</h2>
-          <span class="file-info">Verilog &middot; 11 lines</span>
+        <section class="file-card" id="file-clockwis-steppermotor-c" data-filename="clockwis steppermotor.c" aria-labelledby="title-clockwis-steppermotor-c">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-clockwis-steppermotor-c">clockwis steppermotor.c</h2>
+              <span class="file-info">8051 C &middot; 23 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-clockwis-steppermotor-c" aria-expanded="false" aria-controls="panel-clockwis-steppermotor-c" aria-label="Show clockwis steppermotor.c code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-clockwis-steppermotor-c" aria-label="Copy clockwis steppermotor.c code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-clockwis-steppermotor-c" hidden><code id="code-clockwis-steppermotor-c">#include &lt;reg51.h&gt;
+
+void delay()
+{
+    int i, j;
+    for(i = 0; i &lt; 100; i++)
+        for(j = 0; j &lt; 1000; j++);
+}
+
+void main()
+{
+    unsigned char step[4] = {0x09, 0x0C, 0x06, 0x03};
+    int i;
+
+    while(1)
+    {
+        for(i = 0; i &lt; 4; i++)
+        {
+            P1 = step[i];
+            delay();
+        }
+    }
+}</code></pre>
+        </section>
+
+        <section class="file-card" id="file-dac-c" data-filename="dac.c" aria-labelledby="title-dac-c">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-dac-c">DAC.c</h2>
+              <span class="file-info">8051 C &middot; 20 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-dac-c" aria-expanded="false" aria-controls="panel-dac-c" aria-label="Show DAC.c code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-dac-c" aria-label="Copy DAC.c code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-dac-c" hidden><code id="code-dac-c">#include &lt;reg51.h&gt;
+
+void delay()
+{
+    int i, j;
+    for(i = 0; i &lt; 100; i++)
+        for(j = 0; j &lt; 100; j++);
+}
+
+void main()
+{
+    while(1)
+    {
+        P1 = 0xFF;
+        delay();
+
+        P1 = 0x00;
+        delay();
+    }
+}</code></pre>
+        </section>
+
+        <section class="file-card" id="file-hexcounter-c" data-filename="hexcounter.c" aria-labelledby="title-hexcounter-c">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-hexcounter-c">hexcounter.c</h2>
+              <span class="file-info">8051 C &middot; 21 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-hexcounter-c" aria-expanded="false" aria-controls="panel-hexcounter-c" aria-label="Show hexcounter.c code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-hexcounter-c" aria-label="Copy hexcounter.c code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-hexcounter-c" hidden><code id="code-hexcounter-c">#include &lt;reg51.h&gt;
+
+void delay()
+{
+    int i, j;
+    for(i = 0; i &lt; 100; i++)
+        for(j = 0; j &lt; 1000; j++);
+}
+
+void main()
+{
+    unsigned char count = 0;
+
+    while(1)
+    {
+        P1 = count;
+        delay();
+
+        count++;
+    }
+}</code></pre>
+        </section>
+
+        <section class="file-card" id="file-led-c" data-filename="led.c" aria-labelledby="title-led-c">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-led-c">led.c</h2>
+              <span class="file-info">8051 C &middot; 24 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-led-c" aria-expanded="false" aria-controls="panel-led-c" aria-label="Show led.c code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-led-c" aria-label="Copy led.c code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-led-c" hidden><code id="code-led-c">#include &lt;reg51.h&gt;
+
+sbit LED = P1^0;
+
+void delay()
+{
+    int i, j;
+    for(i = 0; i &lt; 1000; i++)
+    {
+        for(j = 0; j &lt; 100; j++);
+    }
+}
+
+void main()
+{
+    while(1)
+    {
+        LED = 1;
+        delay();
+
+        LED = 0;
+        delay();
+    }
+}</code></pre>
+        </section>
+
+        <section class="file-card" id="file-squarewave-c" data-filename="squarewave.c" aria-labelledby="title-squarewave-c">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-squarewave-c">squarewave.c</h2>
+              <span class="file-info">8051 C &middot; 19 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-squarewave-c" aria-expanded="false" aria-controls="panel-squarewave-c" aria-label="Show squarewave.c code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-squarewave-c" aria-label="Copy squarewave.c code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-squarewave-c" hidden><code id="code-squarewave-c">#include &lt;REG51.h&gt;
+
+void delay()
+{
+    int i,j;
+    for(i=0;i&lt;15;i++)
+        for(j=0;j&lt;20;j++);
+}
+
+void main()
+{
+    while(1)
+    {
+        P1 = 0xFF;
+        delay();
+        P1 = 0x00;
+        delay();
+    }
+}</code></pre>
+        </section>
         </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-binary-to-gray-txt" aria-expanded="false" aria-controls="panel-binary-to-gray-txt" aria-label="Show binary_to_gray.txt code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-binary-to-gray-txt" aria-label="Copy binary_to_gray.txt code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-binary-to-gray-txt" hidden><code id="code-binary-to-gray-txt">module binary_to_gray(
+      </section>
+      <section class="files-column" id="col-txt" aria-label="VLSI txt and testbench files">
+        <h2 class="column-title">VLSI Files <span class="column-sub">.txt / TB &middot; 14 files</span></h2>
+        <div class="files-list">
+        <section class="file-card" id="file-binary-to-gray-txt" data-filename="binary_to_gray.txt" aria-labelledby="title-binary-to-gray-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-binary-to-gray-txt">binary_to_gray.txt</h2>
+              <span class="file-info">Verilog &middot; 11 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-binary-to-gray-txt" aria-expanded="false" aria-controls="panel-binary-to-gray-txt" aria-label="Show binary_to_gray.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-binary-to-gray-txt" aria-label="Copy binary_to_gray.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-binary-to-gray-txt" hidden><code id="code-binary-to-gray-txt">module binary_to_gray(
     input [3:0] binary,
     output [3:0] gray
 );
@@ -525,26 +768,26 @@ assign gray[1] = binary[2] ^ binary[1];
 assign gray[0] = binary[1] ^ binary[0];
 
 endmodule</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-binary-to-gray-tb-txt" data-filename="binary_to_gray_tb.txt" aria-labelledby="title-binary-to-gray-tb-txt">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-binary-to-gray-tb-txt">binary_to_gray_tb.txt</h2>
-          <span class="file-info">Verilog &middot; 33 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-binary-to-gray-tb-txt" aria-expanded="false" aria-controls="panel-binary-to-gray-tb-txt" aria-label="Show binary_to_gray_tb.txt code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-binary-to-gray-tb-txt" aria-label="Copy binary_to_gray_tb.txt code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-binary-to-gray-tb-txt" hidden><code id="code-binary-to-gray-tb-txt">module binary_to_gray_tb;
+        <section class="file-card" id="file-binary-to-gray-tb-txt" data-filename="binary_to_gray_tb.txt" aria-labelledby="title-binary-to-gray-tb-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-binary-to-gray-tb-txt">binary_to_gray_tb.txt</h2>
+              <span class="file-info">Verilog &middot; 33 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-binary-to-gray-tb-txt" aria-expanded="false" aria-controls="panel-binary-to-gray-tb-txt" aria-label="Show binary_to_gray_tb.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-binary-to-gray-tb-txt" aria-label="Copy binary_to_gray_tb.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-binary-to-gray-tb-txt" hidden><code id="code-binary-to-gray-tb-txt">module binary_to_gray_tb;
 
 reg [3:0] binary;
 wire [3:0] gray;
@@ -577,107 +820,26 @@ begin
 end
 
 endmodule</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-clockwis-steppermotor-c" data-filename="clockwis steppermotor.c" aria-labelledby="title-clockwis-steppermotor-c">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-clockwis-steppermotor-c">clockwis steppermotor.c</h2>
-          <span class="file-info">8051 C &middot; 23 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-clockwis-steppermotor-c" aria-expanded="false" aria-controls="panel-clockwis-steppermotor-c" aria-label="Show clockwis steppermotor.c code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-clockwis-steppermotor-c" aria-label="Copy clockwis steppermotor.c code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-clockwis-steppermotor-c" hidden><code id="code-clockwis-steppermotor-c">#include &lt;reg51.h&gt;
-
-void delay()
-{
-    int i, j;
-    for(i = 0; i &lt; 100; i++)
-        for(j = 0; j &lt; 1000; j++);
-}
-
-void main()
-{
-    unsigned char step[4] = {0x09, 0x0C, 0x06, 0x03};
-    int i;
-
-    while(1)
-    {
-        for(i = 0; i &lt; 4; i++)
-        {
-            P1 = step[i];
-            delay();
-        }
-    }
-}</code></pre>
-    </section>
-
-    <section class="file-card" id="file-dac-c" data-filename="dac.c" aria-labelledby="title-dac-c">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-dac-c">DAC.c</h2>
-          <span class="file-info">8051 C &middot; 20 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-dac-c" aria-expanded="false" aria-controls="panel-dac-c" aria-label="Show DAC.c code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-dac-c" aria-label="Copy DAC.c code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-dac-c" hidden><code id="code-dac-c">#include &lt;reg51.h&gt;
-
-void delay()
-{
-    int i, j;
-    for(i = 0; i &lt; 100; i++)
-        for(j = 0; j &lt; 100; j++);
-}
-
-void main()
-{
-    while(1)
-    {
-        P1 = 0xFF;
-        delay();
-
-        P1 = 0x00;
-        delay();
-    }
-}</code></pre>
-    </section>
-
-    <section class="file-card" id="file-full-adder-by2-halfadder-txt" data-filename="full_adder by2 halfadder.txt" aria-labelledby="title-full-adder-by2-halfadder-txt">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-full-adder-by2-halfadder-txt">full_adder by2 halfadder.txt</h2>
-          <span class="file-info">Verilog &middot; 27 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-full-adder-by2-halfadder-txt" aria-expanded="false" aria-controls="panel-full-adder-by2-halfadder-txt" aria-label="Show full_adder by2 halfadder.txt code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-full-adder-by2-halfadder-txt" aria-label="Copy full_adder by2 halfadder.txt code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-full-adder-by2-halfadder-txt" hidden><code id="code-full-adder-by2-halfadder-txt">module full_adder(
+        <section class="file-card" id="file-full-adder-by2-halfadder-txt" data-filename="full_adder by2 halfadder.txt" aria-labelledby="title-full-adder-by2-halfadder-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-full-adder-by2-halfadder-txt">full_adder by2 halfadder.txt</h2>
+              <span class="file-info">Verilog &middot; 27 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-full-adder-by2-halfadder-txt" aria-expanded="false" aria-controls="panel-full-adder-by2-halfadder-txt" aria-label="Show full_adder by2 halfadder.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-full-adder-by2-halfadder-txt" aria-label="Copy full_adder by2 halfadder.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-full-adder-by2-halfadder-txt" hidden><code id="code-full-adder-by2-halfadder-txt">module full_adder(
     input a,
     input b,
     input cin,
@@ -704,26 +866,26 @@ half_adder HA2(
 assign cout = c1 | c2;
 
 endmodule</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-full-adderby-2-half-adder-tb-txt" data-filename="full_adderby 2 half adder_tb.txt" aria-labelledby="title-full-adderby-2-half-adder-tb-txt">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-full-adderby-2-half-adder-tb-txt">Full_adderby 2 half adder_tb.txt</h2>
-          <span class="file-info">Verilog &middot; 28 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-full-adderby-2-half-adder-tb-txt" aria-expanded="false" aria-controls="panel-full-adderby-2-half-adder-tb-txt" aria-label="Show Full_adderby 2 half adder_tb.txt code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-full-adderby-2-half-adder-tb-txt" aria-label="Copy Full_adderby 2 half adder_tb.txt code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-full-adderby-2-half-adder-tb-txt" hidden><code id="code-full-adderby-2-half-adder-tb-txt">module full_adder_tb;
+        <section class="file-card" id="file-full-adderby-2-half-adder-tb-txt" data-filename="full_adderby 2 half adder_tb.txt" aria-labelledby="title-full-adderby-2-half-adder-tb-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-full-adderby-2-half-adder-tb-txt">Full_adderby 2 half adder_tb.txt</h2>
+              <span class="file-info">Verilog &middot; 28 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-full-adderby-2-half-adder-tb-txt" aria-expanded="false" aria-controls="panel-full-adderby-2-half-adder-tb-txt" aria-label="Show Full_adderby 2 half adder_tb.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-full-adderby-2-half-adder-tb-txt" aria-label="Copy Full_adderby 2 half adder_tb.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-full-adderby-2-half-adder-tb-txt" hidden><code id="code-full-adderby-2-half-adder-tb-txt">module full_adder_tb;
 
 reg a, b, cin;
 wire sum, cout;
@@ -751,66 +913,26 @@ begin
 end
 
 endmodule</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-hexcounter-c" data-filename="hexcounter.c" aria-labelledby="title-hexcounter-c">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-hexcounter-c">hexcounter.c</h2>
-          <span class="file-info">8051 C &middot; 21 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-hexcounter-c" aria-expanded="false" aria-controls="panel-hexcounter-c" aria-label="Show hexcounter.c code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-hexcounter-c" aria-label="Copy hexcounter.c code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-hexcounter-c" hidden><code id="code-hexcounter-c">#include &lt;reg51.h&gt;
-
-void delay()
-{
-    int i, j;
-    for(i = 0; i &lt; 100; i++)
-        for(j = 0; j &lt; 1000; j++);
-}
-
-void main()
-{
-    unsigned char count = 0;
-
-    while(1)
-    {
-        P1 = count;
-        delay();
-
-        count++;
-    }
-}</code></pre>
-    </section>
-
-    <section class="file-card" id="file-jk-ff-txt" data-filename="jk_ff.txt" aria-labelledby="title-jk-ff-txt">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-jk-ff-txt">JK_FF.txt</h2>
-          <span class="file-info">Verilog &middot; 27 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-jk-ff-txt" aria-expanded="false" aria-controls="panel-jk-ff-txt" aria-label="Show JK_FF.txt code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-jk-ff-txt" aria-label="Copy JK_FF.txt code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-jk-ff-txt" hidden><code id="code-jk-ff-txt">module JK_FF(
+        <section class="file-card" id="file-jk-ff-txt" data-filename="jk_ff.txt" aria-labelledby="title-jk-ff-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-jk-ff-txt">JK_FF.txt</h2>
+              <span class="file-info">Verilog &middot; 27 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-jk-ff-txt" aria-expanded="false" aria-controls="panel-jk-ff-txt" aria-label="Show JK_FF.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-jk-ff-txt" aria-label="Copy JK_FF.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-jk-ff-txt" hidden><code id="code-jk-ff-txt">module JK_FF(
     input j,
     input k,
     input clk,
@@ -837,26 +959,26 @@ end
 assign qbar = ~q;
 
 endmodule</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-jk-ff-tb-txt" data-filename="jk_ff_tb.txt" aria-labelledby="title-jk-ff-tb-txt">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-jk-ff-tb-txt">JK_FF_tb.txt</h2>
-          <span class="file-info">Verilog &middot; 27 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-jk-ff-tb-txt" aria-expanded="false" aria-controls="panel-jk-ff-tb-txt" aria-label="Show JK_FF_tb.txt code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-jk-ff-tb-txt" aria-label="Copy JK_FF_tb.txt code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-jk-ff-tb-txt" hidden><code id="code-jk-ff-tb-txt">module JK_FF_tb;
+        <section class="file-card" id="file-jk-ff-tb-txt" data-filename="jk_ff_tb.txt" aria-labelledby="title-jk-ff-tb-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-jk-ff-tb-txt">JK_FF_tb.txt</h2>
+              <span class="file-info">Verilog &middot; 27 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-jk-ff-tb-txt" aria-expanded="false" aria-controls="panel-jk-ff-tb-txt" aria-label="Show JK_FF_tb.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-jk-ff-tb-txt" aria-label="Copy JK_FF_tb.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-jk-ff-tb-txt" hidden><code id="code-jk-ff-tb-txt">module JK_FF_tb;
 
 reg j, k, clk, reset;
 wire q, qbar;
@@ -883,69 +1005,26 @@ begin
 end
 
 endmodule</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-led-c" data-filename="led.c" aria-labelledby="title-led-c">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-led-c">led.c</h2>
-          <span class="file-info">8051 C &middot; 24 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-led-c" aria-expanded="false" aria-controls="panel-led-c" aria-label="Show led.c code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-led-c" aria-label="Copy led.c code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-led-c" hidden><code id="code-led-c">#include &lt;reg51.h&gt;
-
-sbit LED = P1^0;
-
-void delay()
-{
-    int i, j;
-    for(i = 0; i &lt; 1000; i++)
-    {
-        for(j = 0; j &lt; 100; j++);
-    }
-}
-
-void main()
-{
-    while(1)
-    {
-        LED = 1;
-        delay();
-
-        LED = 0;
-        delay();
-    }
-}</code></pre>
-    </section>
-
-    <section class="file-card" id="file-module-siso-txt" data-filename="module siso.txt" aria-labelledby="title-module-siso-txt">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-module-siso-txt">module SISO.txt</h2>
-          <span class="file-info">Verilog &middot; 20 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-module-siso-txt" aria-expanded="false" aria-controls="panel-module-siso-txt" aria-label="Show module SISO.txt code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-module-siso-txt" aria-label="Copy module SISO.txt code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-module-siso-txt" hidden><code id="code-module-siso-txt">module SISO(
+        <section class="file-card" id="file-module-siso-txt" data-filename="module siso.txt" aria-labelledby="title-module-siso-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-module-siso-txt">module SISO.txt</h2>
+              <span class="file-info">Verilog &middot; 20 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-module-siso-txt" aria-expanded="false" aria-controls="panel-module-siso-txt" aria-label="Show module SISO.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-module-siso-txt" aria-label="Copy module SISO.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-module-siso-txt" hidden><code id="code-module-siso-txt">module SISO(
     input clk,
     input reset,
     input serial_in,
@@ -965,26 +1044,26 @@ end
 assign serial_out = q[3];
 
 endmodule</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-module-siso-tb-txt" data-filename="module siso_tb.txt" aria-labelledby="title-module-siso-tb-txt">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-module-siso-tb-txt">module SISO_tb.txt</h2>
-          <span class="file-info">Verilog &middot; 28 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-module-siso-tb-txt" aria-expanded="false" aria-controls="panel-module-siso-tb-txt" aria-label="Show module SISO_tb.txt code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-module-siso-tb-txt" aria-label="Copy module SISO_tb.txt code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-module-siso-tb-txt" hidden><code id="code-module-siso-tb-txt">module SISO_tb;
+        <section class="file-card" id="file-module-siso-tb-txt" data-filename="module siso_tb.txt" aria-labelledby="title-module-siso-tb-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-module-siso-tb-txt">module SISO_tb.txt</h2>
+              <span class="file-info">Verilog &middot; 28 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-module-siso-tb-txt" aria-expanded="false" aria-controls="panel-module-siso-tb-txt" aria-label="Show module SISO_tb.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-module-siso-tb-txt" aria-label="Copy module SISO_tb.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-module-siso-tb-txt" hidden><code id="code-module-siso-tb-txt">module SISO_tb;
 
 reg clk, reset, serial_in;
 wire serial_out;
@@ -1012,26 +1091,26 @@ begin
 end
 
 endmodule</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-module-t-ff-txt" data-filename="module t_ff.txt" aria-labelledby="title-module-t-ff-txt">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-module-t-ff-txt">module T_FF.txt</h2>
-          <span class="file-info">Verilog &middot; 18 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-module-t-ff-txt" aria-expanded="false" aria-controls="panel-module-t-ff-txt" aria-label="Show module T_FF.txt code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-module-t-ff-txt" aria-label="Copy module T_FF.txt code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-module-t-ff-txt" hidden><code id="code-module-t-ff-txt">module T_FF(
+        <section class="file-card" id="file-module-t-ff-txt" data-filename="module t_ff.txt" aria-labelledby="title-module-t-ff-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-module-t-ff-txt">module T_FF.txt</h2>
+              <span class="file-info">Verilog &middot; 18 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-module-t-ff-txt" aria-expanded="false" aria-controls="panel-module-t-ff-txt" aria-label="Show module T_FF.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-module-t-ff-txt" aria-label="Copy module T_FF.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-module-t-ff-txt" hidden><code id="code-module-t-ff-txt">module T_FF(
     input t,
     input clk,
     input reset,
@@ -1049,26 +1128,26 @@ begin
 end
 
 endmodule</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-module-t-ff-tb-txt" data-filename="module t_ff_tb.txt" aria-labelledby="title-module-t-ff-tb-txt">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-module-t-ff-tb-txt">module T_FF_tb.txt</h2>
-          <span class="file-info">Verilog &middot; 27 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-module-t-ff-tb-txt" aria-expanded="false" aria-controls="panel-module-t-ff-tb-txt" aria-label="Show module T_FF_tb.txt code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-module-t-ff-tb-txt" aria-label="Copy module T_FF_tb.txt code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-module-t-ff-tb-txt" hidden><code id="code-module-t-ff-tb-txt">module T_FF_tb;
+        <section class="file-card" id="file-module-t-ff-tb-txt" data-filename="module t_ff_tb.txt" aria-labelledby="title-module-t-ff-tb-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-module-t-ff-tb-txt">module T_FF_tb.txt</h2>
+              <span class="file-info">Verilog &middot; 27 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-module-t-ff-tb-txt" aria-expanded="false" aria-controls="panel-module-t-ff-tb-txt" aria-label="Show module T_FF_tb.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-module-t-ff-tb-txt" aria-label="Copy module T_FF_tb.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-module-t-ff-tb-txt" hidden><code id="code-module-t-ff-tb-txt">module T_FF_tb;
 
 reg t, clk, reset;
 wire q;
@@ -1095,26 +1174,26 @@ begin
 end
 
 endmodule</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-module-up-counter-txt" data-filename="module up_counter.txt" aria-labelledby="title-module-up-counter-txt">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-module-up-counter-txt">module up_counter.txt</h2>
-          <span class="file-info">Verilog &middot; 15 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-module-up-counter-txt" aria-expanded="false" aria-controls="panel-module-up-counter-txt" aria-label="Show module up_counter.txt code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-module-up-counter-txt" aria-label="Copy module up_counter.txt code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-module-up-counter-txt" hidden><code id="code-module-up-counter-txt">module up_counter(
+        <section class="file-card" id="file-module-up-counter-txt" data-filename="module up_counter.txt" aria-labelledby="title-module-up-counter-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-module-up-counter-txt">module up_counter.txt</h2>
+              <span class="file-info">Verilog &middot; 15 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-module-up-counter-txt" aria-expanded="false" aria-controls="panel-module-up-counter-txt" aria-label="Show module up_counter.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-module-up-counter-txt" aria-label="Copy module up_counter.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-module-up-counter-txt" hidden><code id="code-module-up-counter-txt">module up_counter(
     input clk,
     input reset,
     output reg [2:0] q
@@ -1129,26 +1208,26 @@ begin
 end
 
 endmodule</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-module-up-counter-tb-txt" data-filename="module up_counter_tb.txt" aria-labelledby="title-module-up-counter-tb-txt">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-module-up-counter-tb-txt">module up_counter_tb.txt</h2>
-          <span class="file-info">Verilog &middot; 22 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-module-up-counter-tb-txt" aria-expanded="false" aria-controls="panel-module-up-counter-tb-txt" aria-label="Show module up_counter_tb.txt code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-module-up-counter-tb-txt" aria-label="Copy module up_counter_tb.txt code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-module-up-counter-tb-txt" hidden><code id="code-module-up-counter-tb-txt">module up_counter_tb;
+        <section class="file-card" id="file-module-up-counter-tb-txt" data-filename="module up_counter_tb.txt" aria-labelledby="title-module-up-counter-tb-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-module-up-counter-tb-txt">module up_counter_tb.txt</h2>
+              <span class="file-info">Verilog &middot; 22 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-module-up-counter-tb-txt" aria-expanded="false" aria-controls="panel-module-up-counter-tb-txt" aria-label="Show module up_counter_tb.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-module-up-counter-tb-txt" aria-label="Copy module up_counter_tb.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-module-up-counter-tb-txt" hidden><code id="code-module-up-counter-tb-txt">module up_counter_tb;
 
 reg clk, reset;
 wire [2:0] q;
@@ -1170,26 +1249,26 @@ begin
 end
 
 endmodule</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-mux-txt" data-filename="mux.txt" aria-labelledby="title-mux-txt">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-mux-txt">Mux.txt</h2>
-          <span class="file-info">Verilog &middot; 17 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-mux-txt" aria-expanded="false" aria-controls="panel-mux-txt" aria-label="Show Mux.txt code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-mux-txt" aria-label="Copy Mux.txt code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-mux-txt" hidden><code id="code-mux-txt">module mux(
+        <section class="file-card" id="file-mux-txt" data-filename="mux.txt" aria-labelledby="title-mux-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-mux-txt">Mux.txt</h2>
+              <span class="file-info">Verilog &middot; 17 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-mux-txt" aria-expanded="false" aria-controls="panel-mux-txt" aria-label="Show Mux.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-mux-txt" aria-label="Copy Mux.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-mux-txt" hidden><code id="code-mux-txt">module mux(
     input [3:0] a,
     input [1:0] sel,
     output reg y
@@ -1206,26 +1285,26 @@ begin
 end
 
 endmodule</code></pre>
-    </section>
+        </section>
 
-    <section class="file-card" id="file-mux-tb-txt" data-filename="mux_tb.txt" aria-labelledby="title-mux-tb-txt">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-mux-tb-txt">mux_tb.txt</h2>
-          <span class="file-info">Verilog &middot; 25 lines</span>
-        </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-mux-tb-txt" aria-expanded="false" aria-controls="panel-mux-tb-txt" aria-label="Show mux_tb.txt code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-mux-tb-txt" aria-label="Copy mux_tb.txt code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-mux-tb-txt" hidden><code id="code-mux-tb-txt">module mux_tb;
+        <section class="file-card" id="file-mux-tb-txt" data-filename="mux_tb.txt" aria-labelledby="title-mux-tb-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-mux-tb-txt">mux_tb.txt</h2>
+              <span class="file-info">Verilog &middot; 25 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-mux-tb-txt" aria-expanded="false" aria-controls="panel-mux-tb-txt" aria-label="Show mux_tb.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-mux-tb-txt" aria-label="Copy mux_tb.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-mux-tb-txt" hidden><code id="code-mux-tb-txt">module mux_tb;
 
 reg [3:0] a;
 reg [1:0] sel;
@@ -1250,45 +1329,9 @@ begin
 end
 
 endmodule</code></pre>
-    </section>
-
-    <section class="file-card" id="file-squarewave-c" data-filename="squarewave.c" aria-labelledby="title-squarewave-c">
-      <div class="file-head">
-        <div class="file-meta">
-          <h2 class="file-name" id="title-squarewave-c">squarewave.c</h2>
-          <span class="file-info">8051 C &middot; 19 lines</span>
+        </section>
         </div>
-        <div class="file-actions">
-          <button type="button" class="toggle-btn" data-toggle-for="panel-squarewave-c" aria-expanded="false" aria-controls="panel-squarewave-c" aria-label="Show squarewave.c code">
-            <span class="toggle-btn-label">Show</span>
-            <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <button type="button" class="copy-btn" data-copy-for="code-squarewave-c" aria-label="Copy squarewave.c code">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span class="copy-btn-label">Copy</span>
-          </button>
-        </div>
-      </div>
-      <pre class="file-code" id="panel-squarewave-c" hidden><code id="code-squarewave-c">#include &lt;REG51.h&gt;
-
-void delay()
-{
-    int i,j;
-    for(i=0;i&lt;15;i++)
-        for(j=0;j&lt;20;j++);
-}
-
-void main()
-{
-    while(1)
-    {
-        P1 = 0xFF;
-        delay();
-        P1 = 0x00;
-        delay();
-    }
-}</code></pre>
-    </section>
+      </section>
     </div>
     <p class="no-results" id="no-results">No file matches your search.</p>
 
@@ -1393,6 +1436,14 @@ void main()
           var btn = card.querySelector('.toggle-btn');
           var pre = card.querySelector('.file-code');
           if (btn && pre) setExpanded(card, btn, pre, !!q && show);
+        });
+        // Hide a whole column when none of its files match the search
+        document.querySelectorAll('.files-column').forEach(function (col) {
+          var anyVisible = false;
+          col.querySelectorAll('.file-card').forEach(function (c) {
+            if (c.style.display !== 'none') anyVisible = true;
+          });
+          col.style.display = anyVisible ? '' : 'none';
         });
         if (noResults) noResults.classList.toggle('is-visible', visible === 0);
       });
