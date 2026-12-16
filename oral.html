@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<!--
+  TEMPORARY PAGE - Oral (added 16 Dec 2026, for ~3 days).
+  To revert: delete this file (oral.html) and remove the "Oral" link
+  from the header nav in index.html. Nothing else was changed.
+  File contents below were generated verbatim from D:\oral.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oral — Purvesh Mandawkar</title>
+  <meta name="description" content="Oral preparation code files (8051 C and Verilog) with one-click copy." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://purvesh.dev/oral.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #ffffff;
+      --bg2: #f8fafc;
+      --surface: #f1f5f9;
+      --border: #e2e8f0;
+      --border2: #cbd5e1;
+      --accent: #2563eb;
+      --accent2: #1d4ed8;
+      --text: #0f172a;
+      --muted: #64748b;
+      --muted2: #475569;
+      --green: #16a34a;
+    }
+
+    body {
+      font-family: Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    /* ── NAV (matches index.html) ── */
+    nav {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 1.05rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .nav-logo {
+      font-family: Manrope, sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo span { color: var(--muted); font-weight: 500; }
+
+    .nav-links { display: flex; gap: 1.75rem; min-width: 0; }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--muted2);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      padding: 0.35rem 0;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: var(--accent);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after,
+    .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
+
+    .nav-links a[aria-current="page"] { color: var(--accent); }
+
+    .nav-logo:focus-visible,
+    .nav-links a:focus-visible,
+    .copy-btn:focus-visible,
+    .back-link:focus-visible,
+    .search-input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* ── PAGE ── */
+    main {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 8rem 3rem 5rem;
+    }
+
+    .sec-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .sec-label::before {
+      content: "";
+      width: 16px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .intro {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--muted2);
+      margin-bottom: 1.5rem;
+      max-width: 42rem;
+    }
+
+    .search-row { margin-bottom: 2rem; }
+
+    .search-input {
+      width: 100%;
+      max-width: 28rem;
+      font-family: Inter, sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 999px;
+      padding: 0.7rem 1.1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+
+    .search-input::placeholder { color: var(--muted); }
+
+    .files-list { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .no-results {
+      display: none;
+      padding: 1.25rem;
+      border: 1px dashed var(--border2);
+      border-radius: 0.75rem;
+      color: var(--muted2);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .no-results.is-visible { display: block; }
+
+    /* ── FILE CARD ── */
+    .file-card {
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background: var(--bg);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .file-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1.1rem;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .file-meta { min-width: 0; }
+
+    .file-name {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      overflow-wrap: anywhere;
+      line-height: 1.4;
+    }
+
+    .file-info {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      font-family: Inter, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .copy-btn:hover { background: var(--accent2); border-color: var(--accent2); }
+
+    .copy-btn.is-copied { background: var(--green); border-color: var(--green); }
+
+    .file-code {
+      background: #0f172a;
+      overflow-x: auto;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .file-code code {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      line-height: 1.7;
+      white-space: pre;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.65rem 1.15rem;
+      color: var(--accent);
+      background: var(--bg);
+      border: 1px solid var(--border2);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--accent2);
+      border-color: var(--accent);
+      background: #eff6ff;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 3rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    footer span:first-child { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      nav { padding: 0.8rem 1rem; gap: 0.8rem; }
+      .nav-links {
+        gap: 0.8rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        justify-content: flex-end;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { font-size: 0.72rem; white-space: nowrap; }
+      main { padding: 7rem 1.25rem 3.5rem; }
+      .file-code { padding: 0.9rem; }
+      footer { flex-direction: column; text-align: center; padding: 1rem; }
+    }
+
+    @media (max-width: 560px) {
+      nav {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.35rem 1rem;
+      }
+      .nav-links {
+        flex: 1 1 100%;
+        justify-content: space-between;
+        gap: 0.6rem;
+        overflow: visible;
+      }
+      .file-head { padding: 0.75rem 0.9rem; }
+      .copy-btn { padding: 0.5rem 0.85rem; font-size: 0.8rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="nav-logo" href="index.html">Purvesh <span>Mandawkar</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#my-direction">My Direction</a>
+        <a href="oral.html" aria-current="page">Oral</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <p class="sec-label">Oral Preparation</p>
+    <h1>Oral</h1>
+    <p class="intro">21 code files &mdash; tap <strong>Copy</strong> on any file to copy its full code.</p>
+
+    <div class="search-row">
+      <input class="search-input" id="file-search" type="search" placeholder="Search a file name&hellip;" aria-label="Search files by name" autocomplete="off" />
+    </div>
+
+    <div class="files-list" id="files-list">
+    <section class="file-card" id="file-anticlk-stepper-motor-c" data-filename="anticlk stepper motor.c" aria-labelledby="title-anticlk-stepper-motor-c">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-anticlk-stepper-motor-c">anticlk stepper motor.c</h2>
+          <span class="file-info">8051 C &middot; 23 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-anticlk-stepper-motor-c" aria-label="Copy anticlk stepper motor.c code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-anticlk-stepper-motor-c">#include &lt;reg51.h&gt;
+
+void delay()
+{
+    int i, j;
+    for(i = 0; i &lt; 100; i++)
+        for(j = 0; j &lt; 1000; j++);
+}
+
+void main()
+{
+    unsigned char step[4] = {0x09, 0x0C, 0x06, 0x03};
+    int i;
+
+    while(1)
+    {
+        for(i = 3; i &gt;= 0; i--)
+        {
+            P1 = step[i];
+            delay();
+        }
+    }
+}</code></pre>
+    </section>
+
+    <section class="file-card" id="file-bcdcounter-c" data-filename="bcdcounter.c" aria-labelledby="title-bcdcounter-c">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-bcdcounter-c">BCDcounter.c</h2>
+          <span class="file-info">8051 C &middot; 26 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-bcdcounter-c" aria-label="Copy BCDcounter.c code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-bcdcounter-c">#include &lt;reg51.h&gt;
+
+void delay()
+{
+    int i, j;
+    for(i = 0; i &lt; 100; i++)
+        for(j = 0; j &lt; 1000; j++);
+}
+
+void main()
+{
+    unsigned char count = 0;
+
+    while(1)
+    {
+        P1 = count % 10;
+        P2 = count / 10;
+
+        delay();
+
+        count++;
+
+        if(count == 100)
+            count = 0;
+    }
+}</code></pre>
+    </section>
+
+    <section class="file-card" id="file-binary-to-gray-txt" data-filename="binary_to_gray.txt" aria-labelledby="title-binary-to-gray-txt">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-binary-to-gray-txt">binary_to_gray.txt</h2>
+          <span class="file-info">Verilog &middot; 11 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-binary-to-gray-txt" aria-label="Copy binary_to_gray.txt code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-binary-to-gray-txt">module binary_to_gray(
+    input [3:0] binary,
+    output [3:0] gray
+);
+
+assign gray[3] = binary[3];
+assign gray[2] = binary[3] ^ binary[2];
+assign gray[1] = binary[2] ^ binary[1];
+assign gray[0] = binary[1] ^ binary[0];
+
+endmodule</code></pre>
+    </section>
+
+    <section class="file-card" id="file-binary-to-gray-tb-txt" data-filename="binary_to_gray_tb.txt" aria-labelledby="title-binary-to-gray-tb-txt">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-binary-to-gray-tb-txt">binary_to_gray_tb.txt</h2>
+          <span class="file-info">Verilog &middot; 33 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-binary-to-gray-tb-txt" aria-label="Copy binary_to_gray_tb.txt code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-binary-to-gray-tb-txt">module binary_to_gray_tb;
+
+reg [3:0] binary;
+wire [3:0] gray;
+
+binary_to_gray uut(
+    .binary(binary),
+    .gray(gray)
+);
+
+initial
+begin
+    binary = 4&#x27;b0000; #10;
+    binary = 4&#x27;b0001; #10;
+    binary = 4&#x27;b0010; #10;
+    binary = 4&#x27;b0011; #10;
+    binary = 4&#x27;b0100; #10;
+    binary = 4&#x27;b0101; #10;
+    binary = 4&#x27;b0110; #10;
+    binary = 4&#x27;b0111; #10;
+    binary = 4&#x27;b1000; #10;
+    binary = 4&#x27;b1001; #10;
+    binary = 4&#x27;b1010; #10;
+    binary = 4&#x27;b1011; #10;
+    binary = 4&#x27;b1100; #10;
+    binary = 4&#x27;b1101; #10;
+    binary = 4&#x27;b1110; #10;
+    binary = 4&#x27;b1111; #10;
+
+    $finish;
+end
+
+endmodule</code></pre>
+    </section>
+
+    <section class="file-card" id="file-clockwis-steppermotor-c" data-filename="clockwis steppermotor.c" aria-labelledby="title-clockwis-steppermotor-c">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-clockwis-steppermotor-c">clockwis steppermotor.c</h2>
+          <span class="file-info">8051 C &middot; 23 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-clockwis-steppermotor-c" aria-label="Copy clockwis steppermotor.c code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-clockwis-steppermotor-c">#include &lt;reg51.h&gt;
+
+void delay()
+{
+    int i, j;
+    for(i = 0; i &lt; 100; i++)
+        for(j = 0; j &lt; 1000; j++);
+}
+
+void main()
+{
+    unsigned char step[4] = {0x09, 0x0C, 0x06, 0x03};
+    int i;
+
+    while(1)
+    {
+        for(i = 0; i &lt; 4; i++)
+        {
+            P1 = step[i];
+            delay();
+        }
+    }
+}</code></pre>
+    </section>
+
+    <section class="file-card" id="file-dac-c" data-filename="dac.c" aria-labelledby="title-dac-c">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-dac-c">DAC.c</h2>
+          <span class="file-info">8051 C &middot; 20 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-dac-c" aria-label="Copy DAC.c code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-dac-c">#include &lt;reg51.h&gt;
+
+void delay()
+{
+    int i, j;
+    for(i = 0; i &lt; 100; i++)
+        for(j = 0; j &lt; 100; j++);
+}
+
+void main()
+{
+    while(1)
+    {
+        P1 = 0xFF;
+        delay();
+
+        P1 = 0x00;
+        delay();
+    }
+}</code></pre>
+    </section>
+
+    <section class="file-card" id="file-full-adder-by2-halfadder-txt" data-filename="full_adder by2 halfadder.txt" aria-labelledby="title-full-adder-by2-halfadder-txt">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-full-adder-by2-halfadder-txt">full_adder by2 halfadder.txt</h2>
+          <span class="file-info">Verilog &middot; 27 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-full-adder-by2-halfadder-txt" aria-label="Copy full_adder by2 halfadder.txt code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-full-adder-by2-halfadder-txt">module full_adder(
+    input a,
+    input b,
+    input cin,
+    output sum,
+    output cout
+);
+
+wire s1, c1, c2;
+
+half_adder HA1(
+    .a(a),
+    .b(b),
+    .sum(s1),
+    .carry(c1)
+);
+
+half_adder HA2(
+    .a(s1),
+    .b(cin),
+    .sum(sum),
+    .carry(c2)
+);
+
+assign cout = c1 | c2;
+
+endmodule</code></pre>
+    </section>
+
+    <section class="file-card" id="file-full-adderby-2-half-adder-tb-txt" data-filename="full_adderby 2 half adder_tb.txt" aria-labelledby="title-full-adderby-2-half-adder-tb-txt">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-full-adderby-2-half-adder-tb-txt">Full_adderby 2 half adder_tb.txt</h2>
+          <span class="file-info">Verilog &middot; 28 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-full-adderby-2-half-adder-tb-txt" aria-label="Copy Full_adderby 2 half adder_tb.txt code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-full-adderby-2-half-adder-tb-txt">module full_adder_tb;
+
+reg a, b, cin;
+wire sum, cout;
+
+full_adder uut(
+    .a(a),
+    .b(b),
+    .cin(cin),
+    .sum(sum),
+    .cout(cout)
+);
+
+initial
+begin
+    a=0; b=0; cin=0; #10;
+    a=0; b=0; cin=1; #10;
+    a=0; b=1; cin=0; #10;
+    a=0; b=1; cin=1; #10;
+    a=1; b=0; cin=0; #10;
+    a=1; b=0; cin=1; #10;
+    a=1; b=1; cin=0; #10;
+    a=1; b=1; cin=1; #10;
+
+    $finish;
+end
+
+endmodule</code></pre>
+    </section>
+
+    <section class="file-card" id="file-hexcounter-c" data-filename="hexcounter.c" aria-labelledby="title-hexcounter-c">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-hexcounter-c">hexcounter.c</h2>
+          <span class="file-info">8051 C &middot; 21 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-hexcounter-c" aria-label="Copy hexcounter.c code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-hexcounter-c">#include &lt;reg51.h&gt;
+
+void delay()
+{
+    int i, j;
+    for(i = 0; i &lt; 100; i++)
+        for(j = 0; j &lt; 1000; j++);
+}
+
+void main()
+{
+    unsigned char count = 0;
+
+    while(1)
+    {
+        P1 = count;
+        delay();
+
+        count++;
+    }
+}</code></pre>
+    </section>
+
+    <section class="file-card" id="file-jk-ff-txt" data-filename="jk_ff.txt" aria-labelledby="title-jk-ff-txt">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-jk-ff-txt">JK_FF.txt</h2>
+          <span class="file-info">Verilog &middot; 27 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-jk-ff-txt" aria-label="Copy JK_FF.txt code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-jk-ff-txt">module JK_FF(
+    input j,
+    input k,
+    input clk,
+    input reset,
+    output reg q,
+    output qbar
+);
+
+always @(posedge clk)
+begin
+    if(reset)
+        q &lt;= 0;
+    else
+    begin
+        case({j,k})
+            2&#x27;b00: q &lt;= q;
+            2&#x27;b01: q &lt;= 0;
+            2&#x27;b10: q &lt;= 1;
+            2&#x27;b11: q &lt;= ~q;
+        endcase
+    end
+end
+
+assign qbar = ~q;
+
+endmodule</code></pre>
+    </section>
+
+    <section class="file-card" id="file-jk-ff-tb-txt" data-filename="jk_ff_tb.txt" aria-labelledby="title-jk-ff-tb-txt">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-jk-ff-tb-txt">JK_FF_tb.txt</h2>
+          <span class="file-info">Verilog &middot; 27 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-jk-ff-tb-txt" aria-label="Copy JK_FF_tb.txt code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-jk-ff-tb-txt">module JK_FF_tb;
+
+reg j, k, clk, reset;
+wire q, qbar;
+
+JK_FF uut(j, k, clk, reset, q, qbar);
+
+initial
+begin
+    clk = 0;
+    forever #5 clk = ~clk;
+end
+
+initial
+begin
+    reset=1; j=0; k=0; #10;
+    reset=0;
+
+    j=0; k=0; #10;
+    j=0; k=1; #10;
+    j=1; k=0; #10;
+    j=1; k=1; #20;
+
+    $finish;
+end
+
+endmodule</code></pre>
+    </section>
+
+    <section class="file-card" id="file-led-c" data-filename="led.c" aria-labelledby="title-led-c">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-led-c">led.c</h2>
+          <span class="file-info">8051 C &middot; 24 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-led-c" aria-label="Copy led.c code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-led-c">#include &lt;reg51.h&gt;
+
+sbit LED = P1^0;
+
+void delay()
+{
+    int i, j;
+    for(i = 0; i &lt; 1000; i++)
+    {
+        for(j = 0; j &lt; 100; j++);
+    }
+}
+
+void main()
+{
+    while(1)
+    {
+        LED = 1;
+        delay();
+
+        LED = 0;
+        delay();
+    }
+}</code></pre>
+    </section>
+
+    <section class="file-card" id="file-module-siso-txt" data-filename="module siso.txt" aria-labelledby="title-module-siso-txt">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-module-siso-txt">module SISO.txt</h2>
+          <span class="file-info">Verilog &middot; 20 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-module-siso-txt" aria-label="Copy module SISO.txt code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-module-siso-txt">module SISO(
+    input clk,
+    input reset,
+    input serial_in,
+    output serial_out
+);
+
+reg [3:0] q;
+
+always @(posedge clk)
+begin
+    if(reset)
+        q &lt;= 4&#x27;b0000;
+    else
+        q &lt;= {q[2:0], serial_in};
+end
+
+assign serial_out = q[3];
+
+endmodule</code></pre>
+    </section>
+
+    <section class="file-card" id="file-module-siso-tb-txt" data-filename="module siso_tb.txt" aria-labelledby="title-module-siso-tb-txt">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-module-siso-tb-txt">module SISO_tb.txt</h2>
+          <span class="file-info">Verilog &middot; 28 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-module-siso-tb-txt" aria-label="Copy module SISO_tb.txt code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-module-siso-tb-txt">module SISO_tb;
+
+reg clk, reset, serial_in;
+wire serial_out;
+
+SISO uut(clk, reset, serial_in, serial_out);
+
+initial
+begin
+    clk = 0;
+    forever #5 clk = ~clk;
+end
+
+initial
+begin
+    reset = 1; serial_in = 0; #10;
+    reset = 0;
+
+    serial_in = 1; #10;
+    serial_in = 0; #10;
+    serial_in = 1; #10;
+    serial_in = 1; #10;
+    serial_in = 0; #10;
+
+    $finish;
+end
+
+endmodule</code></pre>
+    </section>
+
+    <section class="file-card" id="file-module-t-ff-txt" data-filename="module t_ff.txt" aria-labelledby="title-module-t-ff-txt">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-module-t-ff-txt">module T_FF.txt</h2>
+          <span class="file-info">Verilog &middot; 18 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-module-t-ff-txt" aria-label="Copy module T_FF.txt code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-module-t-ff-txt">module T_FF(
+    input t,
+    input clk,
+    input reset,
+    output reg q
+);
+
+always @(posedge clk)
+begin
+    if(reset)
+        q &lt;= 0;
+    else if(t)
+        q &lt;= ~q;
+    else
+        q &lt;= q;
+end
+
+endmodule</code></pre>
+    </section>
+
+    <section class="file-card" id="file-module-t-ff-tb-txt" data-filename="module t_ff_tb.txt" aria-labelledby="title-module-t-ff-tb-txt">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-module-t-ff-tb-txt">module T_FF_tb.txt</h2>
+          <span class="file-info">Verilog &middot; 27 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-module-t-ff-tb-txt" aria-label="Copy module T_FF_tb.txt code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-module-t-ff-tb-txt">module T_FF_tb;
+
+reg t, clk, reset;
+wire q;
+
+T_FF uut(t, clk, reset, q);
+
+initial
+begin
+    clk = 0;
+    forever #5 clk = ~clk;
+end
+
+initial
+begin
+    reset=1; t=0; #10;
+    reset=0;
+
+    t=0; #10;
+    t=1; #20;
+    t=0; #10;
+    t=1; #20;
+
+    $finish;
+end
+
+endmodule</code></pre>
+    </section>
+
+    <section class="file-card" id="file-module-up-counter-txt" data-filename="module up_counter.txt" aria-labelledby="title-module-up-counter-txt">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-module-up-counter-txt">module up_counter.txt</h2>
+          <span class="file-info">Verilog &middot; 15 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-module-up-counter-txt" aria-label="Copy module up_counter.txt code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-module-up-counter-txt">module up_counter(
+    input clk,
+    input reset,
+    output reg [2:0] q
+);
+
+always @(posedge clk)
+begin
+    if(reset)
+        q &lt;= 3&#x27;b000;
+    else
+        q &lt;= q + 1;
+end
+
+endmodule</code></pre>
+    </section>
+
+    <section class="file-card" id="file-module-up-counter-tb-txt" data-filename="module up_counter_tb.txt" aria-labelledby="title-module-up-counter-tb-txt">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-module-up-counter-tb-txt">module up_counter_tb.txt</h2>
+          <span class="file-info">Verilog &middot; 22 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-module-up-counter-tb-txt" aria-label="Copy module up_counter_tb.txt code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-module-up-counter-tb-txt">module up_counter_tb;
+
+reg clk, reset;
+wire [2:0] q;
+
+up_counter uut(clk, reset, q);
+
+initial
+begin
+    clk = 0;
+    forever #5 clk = ~clk;
+end
+
+initial
+begin
+    reset = 1; #10;
+    reset = 0; #100;
+
+    $finish;
+end
+
+endmodule</code></pre>
+    </section>
+
+    <section class="file-card" id="file-mux-txt" data-filename="mux.txt" aria-labelledby="title-mux-txt">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-mux-txt">Mux.txt</h2>
+          <span class="file-info">Verilog &middot; 17 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-mux-txt" aria-label="Copy Mux.txt code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-mux-txt">module mux(
+    input [3:0] a,
+    input [1:0] sel,
+    output reg y
+);
+
+always @(*)
+begin
+    case(sel)
+        2&#x27;b00: y = a[0];
+        2&#x27;b01: y = a[1];
+        2&#x27;b10: y = a[2];
+        2&#x27;b11: y = a[3];
+    endcase
+end
+
+endmodule</code></pre>
+    </section>
+
+    <section class="file-card" id="file-mux-tb-txt" data-filename="mux_tb.txt" aria-labelledby="title-mux-tb-txt">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-mux-tb-txt">mux_tb.txt</h2>
+          <span class="file-info">Verilog &middot; 25 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-mux-tb-txt" aria-label="Copy mux_tb.txt code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-mux-tb-txt">module mux_tb;
+
+reg [3:0] a;
+reg [1:0] sel;
+wire y;
+
+mux uut(
+    .a(a),
+    .sel(sel),
+    .y(y)
+);
+
+initial
+begin
+    a = 4&#x27;b1010;
+
+    sel = 2&#x27;b00; #10;
+    sel = 2&#x27;b01; #10;
+    sel = 2&#x27;b10; #10;
+    sel = 2&#x27;b11; #10;
+
+    $finish;
+end
+
+endmodule</code></pre>
+    </section>
+
+    <section class="file-card" id="file-squarewave-c" data-filename="squarewave.c" aria-labelledby="title-squarewave-c">
+      <div class="file-head">
+        <div class="file-meta">
+          <h2 class="file-name" id="title-squarewave-c">squarewave.c</h2>
+          <span class="file-info">8051 C &middot; 19 lines</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy-for="code-squarewave-c" aria-label="Copy squarewave.c code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="copy-btn-label">Copy</span>
+        </button>
+      </div>
+      <pre class="file-code"><code id="code-squarewave-c">#include &lt;REG51.h&gt;
+
+void delay()
+{
+    int i,j;
+    for(i=0;i&lt;15;i++)
+        for(j=0;j&lt;20;j++);
+}
+
+void main()
+{
+    while(1)
+    {
+        P1 = 0xFF;
+        delay();
+        P1 = 0x00;
+        delay();
+    }
+}</code></pre>
+    </section>
+    </div>
+    <p class="no-results" id="no-results">No file matches your search.</p>
+
+    <a class="back-link" href="index.html">Back to homepage</a>
+  </main>
+
+  <footer>
+    <span>PM.dev</span>
+    <span>Purvesh Mandawkar &mdash; ENTC, Sinhgad College of Engineering, Pune</span>
+    <span style="color:var(--muted)">Built from scratch &middot; 2025</span>
+  </footer>
+
+  <script>
+    (function () {
+      // ── Copy button per file ──
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          var codeEl = document.getElementById(btn.getAttribute('data-copy-for'));
+          if (!codeEl) return;
+          var text = codeEl.textContent;
+          var label = btn.querySelector('.copy-btn-label');
+          var copied = false;
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(text);
+              copied = true;
+            }
+          } catch (err) { copied = false; }
+          if (!copied) {
+            // Fallback for non-secure contexts / older browsers
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { copied = document.execCommand('copy'); } catch (err) { copied = false; }
+            document.body.removeChild(ta);
+          }
+          if (!copied || !label) return;
+          var original = label.textContent;
+          var originalAria = btn.getAttribute('aria-label');
+          label.textContent = 'Copied';
+          btn.classList.add('is-copied');
+          btn.setAttribute('aria-label', 'Copied code');
+          window.setTimeout(function () {
+            label.textContent = original;
+            btn.classList.remove('is-copied');
+            if (originalAria) btn.setAttribute('aria-label', originalAria);
+          }, 2000);
+        });
+      });
+
+      // ── Search / filter by file name (all files shown when empty) ──
+      var search = document.getElementById('file-search');
+      var noResults = document.getElementById('no-results');
+      var cards = document.querySelectorAll('.file-card');
+      if (!search || !cards.length) return;
+      search.addEventListener('input', function () {
+        var q = search.value.trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function (card) {
+          var name = card.getAttribute('data-filename') || '';
+          var show = !q || name.indexOf(q) !== -1;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        if (noResults) noResults.classList.toggle('is-visible', visible === 0);
+      });
+    })();
+  </script>
+</body>
+</html>
