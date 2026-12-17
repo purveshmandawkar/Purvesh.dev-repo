@@ -437,7 +437,7 @@
   <main>
     <p class="sec-label">Oral Preparation</p>
     <h1>Oral</h1>
-    <p class="intro">21 code files &mdash; tap <strong>Copy</strong> on any file to copy its full code, or <strong>Show</strong> to view the code.</p>
+    <p class="intro">25 code files &mdash; tap <strong>Copy</strong> on any file to copy its full code, or <strong>Show</strong> to view the code.</p>
 
     <div class="search-row">
       <input class="search-input" id="file-search" type="search" placeholder="Search a file name&hellip;" aria-label="Search files by name" autocomplete="off" />
@@ -445,8 +445,54 @@
 
     <div class="files-columns" id="files-columns">
       <section class="files-column" id="col-c" aria-label="MCA .c files">
-        <h2 class="column-title">MCA Files <span class="column-sub">.c &middot; 7 files</span></h2>
+        <h2 class="column-title">MCA Files <span class="column-sub">.c / LPC2148 &middot; 11 files</span></h2>
         <div class="files-list">
+        <section class="file-card" id="file-triangular-wave-txt" data-filename="triangular wave.txt" aria-labelledby="title-triangular-wave-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-triangular-wave-txt">triangular wave.txt</h2>
+              <span class="file-info">8051 C &middot; 27 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-triangular-wave-txt" aria-expanded="false" aria-controls="panel-triangular-wave-txt" aria-label="Show triangular wave.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-triangular-wave-txt" aria-label="Copy triangular wave.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-triangular-wave-txt" hidden><code id="code-triangular-wave-txt">#include &lt;reg51.h&gt;
+
+void delay()
+{
+    int i;
+    for(i = 0; i &lt; 500; i++);
+}
+
+void main()
+{
+    unsigned char i;
+
+    while(1)
+    {
+        for(i = 0; i &lt; 255; i++)
+        {
+            P1 = i;
+            delay();
+        }
+
+        for(i = 255; i &gt; 0; i--)
+        {
+            P1 = i;
+            delay();
+        }
+    }
+}</code></pre>
+        </section>
+
         <section class="file-card" id="file-anticlk-stepper-motor-c" data-filename="anticlk stepper motor.c" aria-labelledby="title-anticlk-stepper-motor-c">
           <div class="file-head">
             <div class="file-meta">
@@ -731,6 +777,184 @@ void main()
         P1 = 0xFF;
         delay();
         P1 = 0x00;
+        delay();
+    }
+}</code></pre>
+        </section>
+
+        <section class="file-card" id="file-gps-interfacing-with-lpc2148-txt" data-filename="gps interfacing with lpc2148.txt" aria-labelledby="title-gps-interfacing-with-lpc2148-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-gps-interfacing-with-lpc2148-txt">GPS Interfacing with LPC2148.txt</h2>
+              <span class="file-info">LPC2148 C &middot; 36 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-gps-interfacing-with-lpc2148-txt" aria-expanded="false" aria-controls="panel-gps-interfacing-with-lpc2148-txt" aria-label="Show GPS Interfacing with LPC2148.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-gps-interfacing-with-lpc2148-txt" aria-label="Copy GPS Interfacing with LPC2148.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-gps-interfacing-with-lpc2148-txt" hidden><code id="code-gps-interfacing-with-lpc2148-txt">#include &lt;lpc214x.h&gt;
+
+void UART0_Init()
+{
+    PINSEL0 = 0x00000005;
+
+    U0LCR = 0x83;
+    U0DLM = 0x00;
+    U0DLL = 0x61;
+    U0LCR = 0x03;
+}
+
+void UART0_Send(char ch)
+{
+    while(!(U0LSR &amp; 0x20));
+    U0THR = ch;
+}
+
+char UART0_Receive()
+{
+    while(!(U0LSR &amp; 0x01));
+    return U0RBR;
+}
+
+void main()
+{
+    char ch;
+
+    UART0_Init();
+
+    while(1)
+    {
+        ch = UART0_Receive();
+        UART0_Send(ch);
+    }
+}</code></pre>
+        </section>
+
+        <section class="file-card" id="file-lcd-interfacing-with-lpc2148-txt" data-filename="lcd interfacing with lpc2148.txt" aria-labelledby="title-lcd-interfacing-with-lpc2148-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-lcd-interfacing-with-lpc2148-txt">LCD Interfacing with LPC2148.txt</h2>
+              <span class="file-info">LPC2148 C &middot; 58 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-lcd-interfacing-with-lpc2148-txt" aria-expanded="false" aria-controls="panel-lcd-interfacing-with-lpc2148-txt" aria-label="Show LCD Interfacing with LPC2148.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-lcd-interfacing-with-lpc2148-txt" aria-label="Copy LCD Interfacing with LPC2148.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-lcd-interfacing-with-lpc2148-txt" hidden><code id="code-lcd-interfacing-with-lpc2148-txt">#include &lt;lpc214x.h&gt;
+
+#define LCD_DATA (0xFF &lt;&lt; 16)
+
+void delay()
+{
+    int i;
+    for(i = 0; i &lt; 10000; i++);
+}
+
+void command(unsigned char cmd)
+{
+    IOCLR1 = LCD_DATA;
+    IOSET1 = cmd &lt;&lt; 16;
+
+    IOCLR0 = (1 &lt;&lt; 10);
+    IOCLR0 = (1 &lt;&lt; 11);
+    IOSET0 = (1 &lt;&lt; 12);
+
+    delay();
+    IOCLR0 = (1 &lt;&lt; 12);
+}
+
+void data(unsigned char dat)
+{
+    IOCLR1 = LCD_DATA;
+    IOSET1 = dat &lt;&lt; 16;
+
+    IOSET0 = (1 &lt;&lt; 10);
+    IOCLR0 = (1 &lt;&lt; 11);
+    IOSET0 = (1 &lt;&lt; 12);
+
+    delay();
+    IOCLR0 = (1 &lt;&lt; 12);
+}
+
+void main()
+{
+    PINSEL0 = 0x00000000;
+    PINSEL1 = 0x00000000;
+
+    IODIR1 |= LCD_DATA;
+    IODIR0 |= (1 &lt;&lt; 10) | (1 &lt;&lt; 11) | (1 &lt;&lt; 12);
+
+    command(0x38);
+    command(0x0C);
+    command(0x01);
+    command(0x06);
+    command(0x80);
+
+    data(&#x27;H&#x27;);
+    data(&#x27;E&#x27;);
+    data(&#x27;L&#x27;);
+    data(&#x27;L&#x27;);
+    data(&#x27;O&#x27;);
+
+    while(1);
+}</code></pre>
+        </section>
+
+        <section class="file-card" id="file-on-chip-rtc-of-lpc2148-txt" data-filename="on-chip rtc of lpc2148.txt" aria-labelledby="title-on-chip-rtc-of-lpc2148-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-on-chip-rtc-of-lpc2148-txt">On-Chip RTC of LPC2148.txt</h2>
+              <span class="file-info">LPC2148 C &middot; 27 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-on-chip-rtc-of-lpc2148-txt" aria-expanded="false" aria-controls="panel-on-chip-rtc-of-lpc2148-txt" aria-label="Show On-Chip RTC of LPC2148.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-on-chip-rtc-of-lpc2148-txt" aria-label="Copy On-Chip RTC of LPC2148.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-on-chip-rtc-of-lpc2148-txt" hidden><code id="code-on-chip-rtc-of-lpc2148-txt">#include &lt;lpc214x.h&gt;
+
+void delay()
+{
+    int i;
+    for(i = 0; i &lt; 100000; i++);
+}
+
+void main()
+{
+    PREINT = 0x0000005D;
+    PREFRAC = 0x00002400;
+
+    CCR = 0x02;
+    SEC = 0;
+    MIN = 0;
+    HOUR = 12;
+    DOM = 17;
+    MONTH = 12;
+    YEAR = 2026;
+    CCR = 0x01;
+
+    while(1)
+    {
         delay();
     }
 }</code></pre>
