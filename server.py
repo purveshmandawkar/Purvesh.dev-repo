@@ -11,7 +11,7 @@ import urllib.request
 
 ROOT_DIR = Path(__file__).resolve().parent
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-MODEL_NAME = "meta/muse-ember-1.1:free"
+MODEL_NAME = "nvidia/nemotron-3.5-lightning:free"
 PORT = int(os.environ.get("PORT", "8080"))
 MAX_BODY_BYTES = 64 * 1024
 RATE_LIMIT_MAX = 20

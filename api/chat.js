@@ -2,7 +2,7 @@
 // Deploy this repo to Vercel and set OPENROUTER_API_KEY in Project Settings -> Environment Variables.
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
-const MODEL_NAME = 'meta/muse-ember-1.1:free';
+const MODEL_NAME = 'nvidia/nemotron-3.5-lightning:free';
 const ALLOWED_ORIGINS = new Set([
   'https://purvesh.dev',
   'https://www.purvesh.dev',
