@@ -437,7 +437,7 @@
   <main>
     <p class="sec-label">Oral Preparation</p>
     <h1>Oral</h1>
-    <p class="intro">25 code files &mdash; tap <strong>Copy</strong> on any file to copy its full code, or <strong>Show</strong> to view the code.</p>
+    <p class="intro">26 code files &mdash; tap <strong>Copy</strong> on any file to copy its full code, or <strong>Show</strong> to view the code.</p>
 
     <div class="search-row">
       <input class="search-input" id="file-search" type="search" placeholder="Search a file name&hellip;" aria-label="Search files by name" autocomplete="off" />
@@ -445,7 +445,7 @@
 
     <div class="files-columns" id="files-columns">
       <section class="files-column" id="col-c" aria-label="MCA .c files">
-        <h2 class="column-title">MCA Files <span class="column-sub">.c / LPC2148 &middot; 11 files</span></h2>
+        <h2 class="column-title">MCA Files <span class="column-sub">.c / LPC2148 &middot; 12 files</span></h2>
         <div class="files-list">
         <section class="file-card" id="file-triangular-wave-txt" data-filename="triangular wave.txt" aria-labelledby="title-triangular-wave-txt">
           <div class="file-head">
@@ -618,6 +618,47 @@ void main()
             P1 = step[i];
             delay();
         }
+    }
+}</code></pre>
+        </section>
+
+        <section class="file-card" id="file-led-with-lpc-txt" data-filename="led with lpc.txt" aria-labelledby="title-led-with-lpc-txt">
+          <div class="file-head">
+            <div class="file-meta">
+              <h2 class="file-name" id="title-led-with-lpc-txt">LED with lpc.txt</h2>
+              <span class="file-info">LPC2148 C &middot; 22 lines</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-led-with-lpc-txt" aria-expanded="false" aria-controls="panel-led-with-lpc-txt" aria-label="Show LED with lpc.txt code">
+                <span class="toggle-btn-label">Show</span>
+                <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="copy-btn" data-copy-for="code-led-with-lpc-txt" aria-label="Copy LED with lpc.txt code">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+          <pre class="file-code" id="panel-led-with-lpc-txt" hidden><code id="code-led-with-lpc-txt">#include &lt;lpc214x.h&gt;
+
+void delay()
+{
+    int i, j;
+    for(i = 0; i &lt; 1000; i++)
+        for(j = 0; j &lt; 1000; j++);
+}
+
+void main()
+{
+    IODIR0 = (1 &lt;&lt; 10);
+
+    while(1)
+    {
+        IOSET0 = (1 &lt;&lt; 10);
+        delay();
+
+        IOCLR0 = (1 &lt;&lt; 10);
+        delay();
     }
 }</code></pre>
         </section>
