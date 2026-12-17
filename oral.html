@@ -1085,29 +1085,29 @@ end
 endmodule</code></pre>
         </section>
 
-        <section class="file-card" id="file-module-up-counter-tb-txt" data-filename="module up_counter_tb.txt" aria-labelledby="title-module-up-counter-tb-txt">
+        <section class="file-card" id="file-up-down-counter-tb-txt" data-filename="up_down_counter_tb.txt" aria-labelledby="title-up-down-counter-tb-txt">
           <div class="file-head">
             <div class="file-meta">
-              <h2 class="file-name" id="title-module-up-counter-tb-txt">module up_counter_tb.txt</h2>
-              <span class="file-info">Verilog &middot; 22 lines</span>
+              <h2 class="file-name" id="title-up-down-counter-tb-txt">up_down_counter_tb.txt</h2>
+              <span class="file-info">Verilog &middot; 25 lines</span>
             </div>
             <div class="file-actions">
-              <button type="button" class="toggle-btn" data-toggle-for="panel-module-up-counter-tb-txt" aria-expanded="false" aria-controls="panel-module-up-counter-tb-txt" aria-label="Show module up_counter_tb.txt code">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-up-down-counter-tb-txt" aria-expanded="false" aria-controls="panel-up-down-counter-tb-txt" aria-label="Show up_down_counter_tb.txt code">
                 <span class="toggle-btn-label">Show</span>
                 <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </button>
-              <button type="button" class="copy-btn" data-copy-for="code-module-up-counter-tb-txt" aria-label="Copy module up_counter_tb.txt code">
+              <button type="button" class="copy-btn" data-copy-for="code-up-down-counter-tb-txt" aria-label="Copy up_down_counter_tb.txt code">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span class="copy-btn-label">Copy</span>
               </button>
             </div>
           </div>
-          <pre class="file-code" id="panel-module-up-counter-tb-txt" hidden><code id="code-module-up-counter-tb-txt">module up_counter_tb;
+          <pre class="file-code" id="panel-up-down-counter-tb-txt" hidden><code id="code-up-down-counter-tb-txt">module up_down_counter_tb;
 
-reg clk, reset;
+reg clk, reset, mode;
 wire [2:0] q;
 
-up_counter uut(clk, reset, q);
+up_down_counter uut(clk, reset, mode, q);
 
 initial
 begin
@@ -1117,8 +1117,11 @@ end
 
 initial
 begin
-    reset = 1; #10;
-    reset = 0; #100;
+    reset = 1; mode = 1; #10;
+    reset = 0;
+
+    mode = 1; #80;
+    mode = 0; #80;
 
     $finish;
 end
@@ -1126,26 +1129,27 @@ end
 endmodule</code></pre>
         </section>
 
-        <section class="file-card" id="file-module-up-counter-txt" data-filename="module up_counter.txt" aria-labelledby="title-module-up-counter-txt">
+        <section class="file-card" id="file-up-down-counter-txt" data-filename="up_down_counter.txt" aria-labelledby="title-up-down-counter-txt">
           <div class="file-head">
             <div class="file-meta">
-              <h2 class="file-name" id="title-module-up-counter-txt">module up_counter.txt</h2>
-              <span class="file-info">Verilog &middot; 15 lines</span>
+              <h2 class="file-name" id="title-up-down-counter-txt">up_down_counter.txt</h2>
+              <span class="file-info">Verilog &middot; 18 lines</span>
             </div>
             <div class="file-actions">
-              <button type="button" class="toggle-btn" data-toggle-for="panel-module-up-counter-txt" aria-expanded="false" aria-controls="panel-module-up-counter-txt" aria-label="Show module up_counter.txt code">
+              <button type="button" class="toggle-btn" data-toggle-for="panel-up-down-counter-txt" aria-expanded="false" aria-controls="panel-up-down-counter-txt" aria-label="Show up_down_counter.txt code">
                 <span class="toggle-btn-label">Show</span>
                 <svg class="toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </button>
-              <button type="button" class="copy-btn" data-copy-for="code-module-up-counter-txt" aria-label="Copy module up_counter.txt code">
+              <button type="button" class="copy-btn" data-copy-for="code-up-down-counter-txt" aria-label="Copy up_down_counter.txt code">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span class="copy-btn-label">Copy</span>
               </button>
             </div>
           </div>
-          <pre class="file-code" id="panel-module-up-counter-txt" hidden><code id="code-module-up-counter-txt">module up_counter(
+          <pre class="file-code" id="panel-up-down-counter-txt" hidden><code id="code-up-down-counter-txt">module up_down_counter(
     input clk,
     input reset,
+    input mode,
     output reg [2:0] q
 );
 
@@ -1153,8 +1157,10 @@ always @(posedge clk)
 begin
     if(reset)
         q &lt;= 3&#x27;b000;
-    else
+    else if(mode)
         q &lt;= q + 1;
+    else
+        q &lt;= q - 1;
 end
 
 endmodule</code></pre>
